@@ -359,11 +359,11 @@ with tab1:
         voucher = st.radio(
             "Dostępne vouchery na Project RPG:",
             [
-                "🏎️ Lekcja driftu moim nowym autem (Ty mnie uczysz latać bokiem, bo nie umiem, a ja staram się nie skasować żadnej latarni)",
-                "🚓 Wspólny pościg z SAPD o 4:0 (Ty za kółkiem jak szef, ja na prawym jako passenger princess.)",
-                "🚚 Konwój lawetami (Ty prowadzisz bezbłędnie z przodu, a ja z tyłu próbuję się tym razem nie rozjebać na bramkach.)",
+                "🏎️ Lekcja driftu moim nowym autem na przecho / strefie LV (Ty mnie uczysz latać bokiem, bo nie umiem, a ja staram się nie skasować żadnej latarni)",
+                "🚓 Wspólny pościg z SAPD o 4:0 (Ty za kółkiem jak szef, ja na prawym jako DJ z NFS i nie dotykam kierownicy)",
+                "🚚 Konwój lawetami na górze LV (Ty prowadzisz bezbłędnie z przodu, a ja z tyłu obiecuję nie stanąć rozjebana na słupie odpisując Ci na DC)",
                 "⛏️ Nocka na kopalni + prywatna obstawa (Ty kopiesz swoje tony żelaza do pieca, a ja stoję przed wejściem i pilnuję)",
-                "📸 Sesja naszych autek "
+                "📸 Sesja Twoich autek (Infek / Sultan / Buffek) + dedykowana grafika / awatar zrobiony specjalnie dla Ciebie"
             ]
         )
 
@@ -413,12 +413,12 @@ CHASE_EVENTS = [
     },
     {
         "title": "🤢 Bebek spami na /pm",
-        "desc": "W trakcie ucieczki wyskakuje wiadomość: 'myszko nie pisz tak be'. Trzeba cisnąć gaz, żeby uciec od tego oblecha!",
+        "desc": "W trakcie ucieczki wyskakuje wiadomość: 'myszko nie pisz tak be'. Trzeba cisnąć gaz, żeby uciec od tego krindżu!",
         "tag": "auto"
     },
     {
         "title": "⛽ Kontrolka rezerwy",
-        "desc": "Paliwo leci w dół, a po prawej stronie mija nas stacja paliw, ale ja jestem kretem i nie widzę.'",
+        "desc": "Paliwo leci w dół, a po prawej stronie mija nas stacja paliw z napisem: 'Przed odłożeniem węża wyłoncz ponpe!'",
         "tag": "fuel"
     },
     {
@@ -563,10 +563,11 @@ with tab2:
                 st.balloons()
                 st.success("🏆 ZGUBIONE! WYNIK: 4 : 0! Mustwiny znowu płaczą na /g, a ja jestem dumna jak zawsze.")
             elif st.session_state.chase_outcome == "crash":
-                st.error("💥 DACHOWANIE ARTYSTYCZNE! Salto koło siedziby firmy – ale wiadomo, wypadki zdarzają się najlepszym.. i guess?")
+                st.error("💥 DACHOWANIE ARTYSTYCZNE! Salto koło siedziby firmy – ale wiadomo, wypadki zdarzają się najlepszym XD")
             elif st.session_state.chase_outcome == "empty":
-                st.warning("⛽ PUSTY BAK! Zgasło auto na jakimś zadupiu – następnym razem tankuje przed prowokacją SAPD XD")
+                st.warning("⛽ PUSTY BAK! Zgasło w środku LV – następnym razem tankujemy przed prowokacją SAPD XD")
             elif st.session_state.chase_outcome == "busted":
+                st.warning("🚓 ZABLOKOWANE! Wjechały w 4 radiowozy – pewnie znowu myśleli, że jesteś chłopem XD")
 
             if st.button("🔁 Zagraj jeszcze raz"):
                 reset_chase_state()
@@ -603,18 +604,18 @@ with tab3:
             "📺 <b>Odmóżdżenie</b> – luźna posiadówka bez presji na granie, nawet jeśli tylko na chwilę się odezwiemy."
         ]
     elif energia <= 70:
-        mood_msg = "⚡ <b>Tryb chill (30–70%):</b> Idealnie na spokojną gierkę, kopkę albo wymianę nut."
+        mood_msg = "⚡ <b>Tryb chill (30–70%):</b> Idealnie na spokojną gierkę, kopkę albo wymianę nutek."
         pool = [
-            "⛏️ <b>Szybka kopka</b> – Ty kopiesz swoje 2t, a ja stoję przed wejściem i pilnuję aby DJ Nadia Cię nie uprowadziła.",
+            "⛏️ <b>Szybka kopka / przetapianie żelaza</b> – Ty kopiesz swoje 2t, a ja stoję przed wejściem i pilnuję.",
             "🎵 <b>Wymiana nut z NFS i metalu</b> – wrzucamy po 3 kawałki i sprawdzamy, co najlepiej masuje mózg.",
-            "🚤 <b>Rejs moim pątą pod przecho łódek</b> – sprzedaż rybek i chill na wodzie (bo pątą jest nieśmiertelny!)."
+            "🚤 <b>Rejs moim pątą pod przecho łódek</b> – sprzedaż rybek i chill na wodzie (bo pątą nadal istnieje!)."
         ]
     else:
         mood_msg = "🔥 <b>Tryb Full Power (71–100%):</b> Pora pouczyć mnie driftu albo zrobić dym na PRPG!"
         pool = [
             "🏎️ <b>Szkoła driftu moim nowym autem</b> – Ty mnie uczysz latać bokiem na LV, a ja próbuję nie owinąć się o pierwszą latarnię.",
             "🚚 <b>Konwój lawetami na PRPG</b> – Ty prowadzisz jak szef, ja z tyłu staram się nie zawisnąć na słupie odpisując Ci na DC.",
-            "🚓 <b>Prowokacja SAPD</b> – wbijamy 4:0 i robimy siarę na /g jak za starych czasów."
+            "🚓 <b>Prowokacja SAPD + skoki z Mount Chiliad</b> – wbijamy 4:0 i robimy siarę na /g jak za starych czasów."
         ]
 
     st.markdown(f'<div class="card">{mood_msg}</div>', unsafe_allow_html=True)
@@ -634,11 +635,11 @@ with tab3:
         st.markdown(f'<div class="card">{st.session_state.last_roll}</div>', unsafe_allow_html=True)
 
 # ==========================================
-# ZAKŁADKA 4: NASZE NUTY
+# ZAKŁADKA 4: NASZE WRZUTKI
 # ==========================================
 with tab4:
     st.subheader("🎧 Nasze wrzutki (YT / YT Music)")
-    st.write("Piosenki, które się przewijały przez ostatnie tygodnie...:")
+    st.write("Kawałki, które się przewijały przez ostatnie tygodnie – od klasyków z NFS po nocne wrzutki:")
 
     tracks = {
         "Avenged Sevenfold – Blinded in Chains (NFS Most Wanted)": "https://www.youtube.com/watch?v=TYgxM_suaUw",
@@ -663,13 +664,13 @@ with tab4:
 
     st.markdown("""
     <div class="card">
-    <b>🔥 Twoje ulubione (NFS &amp; cięższe klimaty):</b><br>
+    <b>🔥 Twoje wrzutki (NFS &amp; cięższe klimaty):</b><br>
     • <a href="https://www.youtube.com/watch?v=TYgxM_suaUw" target="_blank">Avenged Sevenfold – Blinded in Chains</a><br>
     • <a href="https://www.youtube.com/watch?v=c0SrxSMHDmE" target="_blank">Bullet For My Valentine – Hand Of Blood</a><br>
     • <a href="https://www.youtube.com/watch?v=8c9O2MXnJCY" target="_blank">Mudvayne – Determined</a> &amp; <a href="https://www.youtube.com/watch?v=gYED_UYMaXQ" target="_blank">Happy?</a><br>
     • <a href="https://www.youtube.com/watch?v=7jJjjXajr3E" target="_blank">The F-Ups – Lazy Generation</a><br>
     • <a href="https://www.youtube.com/watch?v=osY6anzQ7Uk" target="_blank">Hadouken! – Bombshock</a> &amp; <a href="https://www.youtube.com/watch?v=U8b88US-6ts" target="_blank">Faith No More – Midlife Crisis</a><br><br>
-    <b>🖤 Moje ulubione &amp; nasze klimaty:</b><br>
+    <b>🖤 Moje wrzutki &amp; nasze klimaty:</b><br>
     • <a href="https://www.youtube.com/watch?v=dbB-mICjkQM" target="_blank">Muse – Plug In Baby</a><br>
     • <a href="https://www.youtube.com/watch?v=YmjQVRtxS4E" target="_blank">Motionless In White – Cyberhex</a><br>
     • <a href="https://www.youtube.com/watch?v=LJsQEaJUzIQ" target="_blank">Static-X – Love Dump</a><br>
@@ -711,24 +712,26 @@ with tab5:
     <b>🕰️ Klasyki sprzed 4 lat:</b><br>
     • <i>Racing Club</i> – Ty na linii startu, a ja tam stałam specjalnie dla Ciebie<br>
     • <i>4 lata incognito</i> – typ z SAPD przez 4 lata myślał, że jesteś chłopem XD<br>
+    • <i>„There's no pątą”</i> – a ja tego pontona mam pod domem po dziś dzień<br>
     • <i>„A za ślimaka w dupe?”</i> – historyczny bind z serwera, którego nie pamiętałam XD<br><br>
     <b>⚡ Nowy patch (od comebacku):</b><br>
-    • <i>Moja auto na słupie</i> – bo nie umiem prowadzić, kiedyś się nauczę. (tak, mówię to od 4 lat)<br>
-    • <i> Arizona </i> – „zamoczyć stopy w kawie jak zawsze???” i jazda z oblechem „myszko nie pisz tak be”<br>
-    • <i> Bebek</i> – „myszko nie pisz tak be”<br>
-    • <i> KiszonyOgur Core</i> – „OLMA otblkuj, wiktoria mnie zablokowała, psycha nie psychuje” (nadal czekam naa blika na 10k w ratach)<br>
-    • <i> Na dwór vs Na pole</i> – wielka wojna kulturowa („no to jestem wieśniak ezez”)<br>
-    • <i> Roztopienie lodowca</i> – rzadkość, bo zazwyczaj mam wyjebane w ludzi
+    • <i>Moja laweta na słupie</i> – bo nie umiem prowadzić i jednocześnie odpisywać Ci na DC<br>
+    • <i>„Prawie = widziałam cie = uważam”</i> – szybkie wyjaśnienie .kwiatu w Sultanie<br>
+    • <i>(173) Arizona &amp; Bebek</i> – „zamoczyć stopy w kawie jak zawsze???” i jazda z oblechem „myszko nie pisz tak be”<br>
+    • <i>KiszonyOgur Core</i> – „OLMA otblkuj, wiktoria mnie zablokowała, psycha nie psychuje” (blik na 10k w ratach)<br>
+    • <i>Na dwór vs Na pole</i> – wielka wojna kulturowa („no to jestem wieśniak ezez”)<br>
+    • <i>Roztopienie lodowca</i> – rzadkość, bo zazwyczaj mam wyjebane w ludzi
     </div>
     """, unsafe_allow_html=True)
 
     if st.button("🗣️ Wylosuj nasz moment / inside joke"):
         quotes = [
             "„(173) Arizona: zamoczyć stopy w kawie jak zawsze???” | „<< [100] Bebek: myszko nie pisz tak be”",
-            "„>> [128] Owenosik: klei to Ci sie morda od spermy cwelu” (nie będzie jakiś pet Cię zaczepiał)",
+            "„>> [128] Owenosik: klei to Ci sie morda od spermy cwelu” (bo trzeba było bronić honoru XD)",
             "„OLMA otblkuj. wiktoria mnei zablokowaua... psycha nie psychuje” – KiszonyOgur",
             "„There's no pątą” – „Ja mam go nadal...”",
             "Ty: „Btw czemu lawetą stałaś rozjebana na słupie?” | Ja: „Bo Ci kurwa odpisuję XD”",
+            "„Prawie = widziałam cie = uważam.” (i .kwiatu: „aha to sori”)",
             "„Jeden typ z SAPD przez 4 lata myślał, że chłopem jestem XD”",
             "„Przed odłożeniem węża wyłoncz ponpe!”",
             "„Idź spać głupku, bo się zajebiesz” – powiedziały obie o 2:40 w nocy.",
@@ -736,7 +739,7 @@ with tab5:
             "„Po 30-stce lecimy Golfem na księżyc albo na śmigłowiec – Ty pilotujesz, ja macham drzwiami.”",
             "„Jak na 165 cm i brak jajodzwonów to i tak idealnie wklejasz się w moje standardy XD”",
             "„Aa... sanepik? JAKI SANEPIK?!”",
-            "„Nienawidzę 'haha', wolę Twoje 'xD'.(ja pierdole muszę przestać tego używać)”"
+            "„Nienawidzę 'haha', wolę Twoje 'xD'.”"
         ]
         st.session_state.last_quote = random.choice(quotes)
 
@@ -748,10 +751,10 @@ with tab5:
 # ==========================================
 with tab6:
     st.subheader("🔒 Bez presji")
-    st.write("Nie będzie żadnej ściany tekstu, żeby Cię głowa nie rozbolała..")
+    st.write("Nie będzie żadnej ściany tekstu, żeby Cię głowa nie rozbolała :3 Otwórz jak będziesz mieć nastrój.")
 
     secret_key = st.text_input(
-        "🔑 Podaj hasło (podpowiedź: jakie kwiaty w końcu przypięłam na DC jako Twoje ulubione?):",
+        "🔑 Podaj hasło (podpowiedź: jakie kwiaty w końcu przypięłyśmy na DC jako ulubione?):",
         type="password",
         placeholder="wpisz tutaj..."
     )
@@ -761,12 +764,12 @@ with tab6:
             st.success("🔓 Odblokowano!")
             st.markdown("""
             <div class="card">
-            Hi princess,<br><br>
-            W zasadzie to nie umiem w krótkie formy, ale dla Ciebie się postaram.. XD<br>
-            Chciałam Ci tylko powiedzieć, że naprawdę cieszę się, że po tych dwóch latach znowu się odnalazłyśmy i że mamy teraz taki kontakt.<br><br>
-            Wiesz, że zazwyczaj mam wyjebane w ludzi, trzymam dystans i niełatwo dopuszczam kogoś bliżej, ale przy Tobie jakoś przychodzi mi to naturalnie. Mogę być sobą, wygłupiać się, gadać o wszystkim i po prostu dobrze się czuć.<br><br>
-            Dziękuję Ci za wszystkie rozmowy do rana, wspólne lawety, pościgi i ten nasz specyficzny vibe. Za to, że możemy się śmiać z największych głupot, rozmawiać o poważniejszych rzeczach i po prostu być sobą.<br><br>
-            Nie chcę niczego przyspieszać ani wywierać na Tobie żadnej presji. Step by step, at our own pace. I'm just genuinely happy you're back in my life.  💜<br><br>
+            Hej Monika,<br><br>
+            W zasadzie to nie umiem w krótkie formy, ale dla Ciebie się postaram XD<br>
+            Chciałam Ci tylko powiedzieć, że mega się cieszę, że wróciłaś po tych 2 latach i że mamy taki kontakt, jaki mamy.<br><br>
+            Wiesz, że ja zazwyczaj mam wyjebane w ludzi i trzymam dystans, ale przy Tobie po prostu mam spokój w głowie i mogę być sobą.
+            Dzięki za wszystkie rozmowy do rana, wspólne lawety, pościgi i za to, że nie uciekasz, jak czasem za bardzo overthinkuję.<br><br>
+            Step by step, bez żadnej presji – fajnie, że jesteś. 💜<br><br>
             <b>— Aleksja</b>
             </div>
             """, unsafe_allow_html=True)
