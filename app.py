@@ -228,7 +228,8 @@ with tab4:
         "🚓 **Prowokacja SAPD** – wbijamy 4:0, ale tym razem nie dajemy się złapać.",
         "🎵 **Wymiana nut z NFS i metalu** – wrzucamy po 3 kawałki i sprawdzamy, co bardziej masuje mózg.",
         "⛏️ **Szybka kopka na 15 minut** – ja stoję przed wejściem i dotrzymuję Ci towarzystwa.",
-        "📺 **Seans Szkolnej 17** – odmóżdżenie totalne po ciężkim dniu w gastro.",
+        "📺 **Seans Szkolnej 17 / Klocucha** – odmóżdżenie totalne po ciężkim dniu w gastro.",
+        "💬 **Chill na czacie bez żadnej spinki** – zero ciężkich tematów, tylko memy i głupoty."
     ]
 
     if st.button("🎲 Losuj plan na dziś"):
@@ -240,9 +241,8 @@ with tab4:
         st.markdown(f'<div class="card">{st.session_state.last_roll}</div>', unsafe_allow_html=True)
 
 # ==========================================
-
 # ZAKŁADKA 5: UKRYTA WIADOMOŚĆ
-
+Używaj kodu z rozwagą.
 
 ==========================================
 
