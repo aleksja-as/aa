@@ -69,10 +69,10 @@ st.title("🚗 PRPG: 4-Year Anniversary Hub")
 st.caption("Patch: Comeback as hell | Gracz: **Monika (ara.2363)**")
 
 tab1, tab2, tab3, tab4, tab5 = st.tabs([
-    "🎮 Quest", 
-    "⏳ Statystyki & Czas", 
-    "🎧 Nasza Playlista", 
-    "🎰 Generator", 
+    "🎮 Quest",
+    "⏳ Statystyki & Czas",
+    "🎧 Nasza Playlista",
+    "🎰 Generator",
     "🔒 Wiadomość"
 ])
 
@@ -224,12 +224,11 @@ with tab4:
     st.write("Jak po robocie nie chce Ci się myśleć, to niech los wybierze:")
 
     activities = [
-        "🚚 **Konwój lawetami na PRPG** – Ty prowadzisz, ja staram się nie rozwalić na słupie odpisując Ci na DC.",
-        "🚓 **Prowokacja SAPD** – wbijamy 4:0, ale tym razem nie dajemy się złapać(zatankuje auto tym razem).",
-        "🎵 **Wymiana nut z NFS i metalu** – wrzucamy po 3 kawałki i sprawdzamy, co bardziej masuje mózg.",
-        "⛏️ **Szybka kopka na 15 minut** – ja stoję przed wejściem i dotrzymuję Ci towarzystwa.",
-        "📺 **Seans Szkolnej 17 ** – odmóżdżenie totalne po ciężkim dniu w gastro.",
-
+        "🚚 <b>Konwój lawetami na PRPG</b> – Ty prowadzisz, ja staram się nie rozwalić na słupie odpisując Ci na DC.",
+        "🚓 <b>Prowokacja SAPD</b> – wbijamy 4:0, ale tym razem nie dajemy się złapać (zatankuję auto tym razem).",
+        "🎵 <b>Wymiana nut z NFS i metalu</b> – wrzucamy po 3 kawałki i sprawdzamy, co bardziej masuje mózg.",
+        "⛏️ <b>Szybka kopka na 15 minut</b> – ja stoję przed wejściem i dotrzymuję Ci towarzystwa.",
+        "📺 <b>Seans Szkolnej 17</b> – odmóżdżenie totalne po ciężkim dniu w gastro.",
     ]
 
     if st.button("🎲 Losuj plan na dziś"):
@@ -242,27 +241,21 @@ with tab4:
 
 # ==========================================
 # ZAKŁADKA 5: UKRYTA WIADOMOŚĆ
-==========================================
-
+# ==========================================
 with tab5:
-st.subheader("🔒 Bez presji")
-st.write("Nie będzie żadnej ściany tekstu, żeby Cię głowa nie rozbolała :3 Otwórz jak będziesz mieć nastrój.")
-if st.toggle("🔓 Otwórz wiadomość"):
-st.markdown("""
-
+    st.subheader("🔒 Bez presji")
+    st.write("Nie będzie żadnej ściany tekstu, żeby Cię głowa nie rozbolała :3 Otwórz jak będziesz mieć nastrój.")
+    if st.toggle("🔓 Otwórz wiadomość"):
+        st.markdown("""
 Hej Monika,
-
 
 W zasadzie to nie umiem w krótkie formy, ale dla Ciebie się postaram XD
 Chciałam Ci tylko powiedzieć, że mega się cieszę, że wróciłaś po tych 2 latach i że mamy taki kontakt, jaki mamy.
 
-
 Wiesz, że ja zazwyczaj mam wyjebane w ludzi i trzymam dystans, ale przy Tobie po prostu mam spokój w głowie i mogę być sobą.
 Dzięki za wszystkie rozmowy do rana, wspólne lawety, pościgi i za to, że nie uciekasz, jak czasem za bardzo overthinkuję.
-
 
 Step by step, bez żadnej presji – fajnie, że jesteś. 💜
 
 — Aleksja
-
-""", unsafe_allow_html=True)
+        """)
