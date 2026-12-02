@@ -84,6 +84,7 @@ defaults = {
     "step": 0,
     "selected_voucher": None,
     "last_roll": None,
+    "last_quote": None,
     "chase_step": 0,
     "chase_fuel": 22,
     "chase_log": [],
@@ -118,7 +119,7 @@ if not st.session_state.authenticated:
             st.session_state.authenticated = True
             st.rerun()
         else:
-            st.error("Nieprawidłowe hasło. Mustwiny z SAPD nie mają tu wstępu XD")
+            st.error("Nieprawidłowe hasło. Mustwiny z SAPD i konfidenci z ucha nie mają tu wstępu XD")
     st.stop()
 
 # ==========================================
@@ -138,11 +139,11 @@ with st.sidebar:
     st.markdown(f"""
     <div class="sidebar-box">
         <b>Gracz:</b> Monika (<code>ara.2363</code>)<br>
-        <b>Ranga:</b> Pani Menadżer<br>
+        <b>Ranga:</b> Towarzyszka Menadżer<br>
         <b>Baza:</b> Gastro &amp; Kopalnia LV<br>
         <b>Garaż:</b> Golf / Infek / Sultan / Laweta<br>
         <b>Bilans SAPD:</b> <span style="color:#c77dff;"><b>{st.session_state.sapd_wins} : 0</b></span><br>
-        <b>Status:</b> <i>Comeback as hell</i>
+        <b>Status:</b> <i>Oguem całe te</i>
     </div>
     """, unsafe_allow_html=True)
 
@@ -151,6 +152,7 @@ with st.sidebar:
         <b>⚡ Szybkie staty:</b><br>
         • Od comebacku: <b>{days_since} dni</b><br>
         • Tolerancja na „haha”: <b>0%</b><br>
+        • Poziom Szkolnej: <b>Choroszcz 100%</b><br>
         • Ulubione kwiaty: <b>Fioletowe lilie</b><br>
         • Ulubione żelki: <b>Kwaśne (ryj wykręca)</b>
     </div>
@@ -186,8 +188,8 @@ with tab1:
         st.markdown("""
         <div class="card">
         <h4>Wykryto 4. rocznicę znajomości (z lekkim 2-letnim opóźnieniem XD)</h4>
-        Zanim odbierzesz nagrodę za ten cały rollercoaster, szybka weryfikacja z życia serwera i gastro.
-        Zero spinki i bez żadnego zlewania tekstu na akapity, żeby głowa nie rozbolała :3
+        Zanim odbierzesz nagrodę za ten cały rollercoaster, szybka weryfikacja z życia serwera, gastro i Szkolnej 17.
+        Zero spinki i bez zlewania tekstu na akapity, żeby głowa nie rozbolała :3
         </div>
         """, unsafe_allow_html=True)
         if st.button("🚀 Odpal weryfikację"):
@@ -208,12 +210,12 @@ with tab1:
             st.rerun()
 
     elif st.session_state.step == 2:
-        st.subheader("Etap 2/4: Muzyka i Kultura")
-        st.write("Idziesz na koncert, miało być ciężkie granie, a leci jakaś wixa. Co robisz?")
+        st.subheader("Etap 2/4: Muzyka i Szkolna")
+        st.write("Idziesz na koncert, miało być ciężkie granie, a leci jakaś wixa. Do tego szef dzwoni w dzień wolny:")
         if st.button("🍺 Dwa piwa, powrót do domu i odpalenie Celldwellera / Avenged Sevenfold"):
             st.session_state.step = 3
             st.rerun()
-        if st.button("📞 Dzwonię po Sanepik (jaki sanepik?!)"):
+        if st.button("📞 Odbieram 'HALO HALO, ODCZEP SIĘ ODE MNIE' i wzywam Sanepik (jaki sanepik?!)"):
             st.session_state.step = 3
             st.rerun()
 
@@ -223,7 +225,7 @@ with tab1:
         if st.button("🐟 'Łupacz w cieście, masz opis obok' + szybkie spojrzenie Pani Menadżer"):
             st.session_state.step = 4
             st.rerun()
-        if st.button("☕ Przerwa na fajkę z Oksanką, doprawienie żurku Marysi i wyjście wcześniej"):
+        if st.button("🍲 'Towarzyszko, wyślijcie stany, spasiba!' + dobrze przyprawiony żurek Marysi"):
             st.session_state.step = 4
             st.rerun()
 
@@ -238,10 +240,11 @@ with tab1:
         voucher = st.radio(
             "Dostępne vouchery:",
             [
+                "🏎️ Prywatna lekcja driftu moim nowym autem (Ty uczysz mnie latać bokiem, a ja staram się nie skasować pierwszej latarni w LV)",
                 "🚚 Konwój lawetami + muzyka z NFS (obiecuję nie stać rozjebana na słupie odpisując na DC)",
                 "🍺 Piwko (Garage cytrynowe) albo kawusia + kwaśne żelki wykręcające ryj",
-                "💐 Bukiet azjatyckich fioletowych lilii + zero marudzenia z mojej strony przez 24h",
-                "🍝 Makaron puttanesca albo rybka z woka (byle bez wzywania Sanepiku)"
+                "💐 Bukiet azjatyckich fioletowych lilii + zero afer kubkowych przez 24h",
+                "🍝 Makaron puttanesca albo rybka z woka (dobrze przyprawiona, bez wzywania Sanepiku)"
             ]
         )
 
@@ -296,12 +299,12 @@ with tab2:
         st.write("**Ruch 1:** Zbliżasz się do rozjazdu na Julius Thruway. Co robisz?")
         if st.button("⛽ Szybki zjazd na stację (Przed odłożeniem węża wyłoncz ponpe!)"):
             st.session_state.chase_fuel += 40
-            st.session_state.chase_log.append("⛽ Błyskawiczne tankowanie (+40% paliwa), zdążyłaś zanim wysiedli z radiowozu!")
+            st.session_state.chase_log.append("⛽ Błyskawiczne tankowanie (+40% paliwa) i komunikat na stacji zaliczony, zanim wysiedli z radiowozu!")
             st.session_state.chase_step = 2
             st.rerun()
         if st.button("🏎️ Pełna pizda autostradą LV przy akompaniamencie Avenged Sevenfold"):
             st.session_state.chase_fuel -= 10
-            st.session_state.chase_log.append("🎵 Przyśpieszasz na pełnej – paliwo spada, ale dystans rośnie!")
+            st.session_state.chase_log.append("🎵 Przyśpieszasz na pełnej – przez CB leci 'HALO HALO, CZŁOWIEKU ODCZEP SIĘ ODE MNIE'!")
             st.session_state.chase_step = 2
             st.rerun()
 
@@ -309,7 +312,7 @@ with tab2:
         st.info(f"⛽ Paliwo: {st.session_state.chase_fuel}% | ⚠️ MTA lekko chrupie na ziemniaku")
         st.write("**Ruch 2:** Przed Tobą zjazd koło siedziby firmy i blokada SAPD. Jak to rozgrywasz?")
         if st.button("🛞 Skok przez krawężnik i ciasny nawrót bokiem między słupkami"):
-            st.session_state.chase_log.append("💥 Idealny drift! Radiowóz SAPD wbił się w barierki, a Ty znikasz w zaułkach LV.")
+            st.session_state.chase_log.append("💥 Idealny drift! Radiowóz SAPD wbił się w barierki, a Ty znikasz w zaułkach LV. Oguem całe te, bóg zapłać!")
             st.session_state.chase_outcome = "win"
             st.session_state.sapd_wins = 4
             st.session_state.chase_step = 3
@@ -325,7 +328,7 @@ with tab2:
             st.write(entry)
 
         if st.session_state.chase_outcome == "win":
-            st.success("🏆 WYNIK: 4 : 0 DLA PANI MENADŻER! Mustwiny znowu płaczą na /g.")
+            st.success("🏆 WYNIK: 4 : 0 DLA PANI MENADŻER! Mustwiny znowu płaczą na /g i dzwonią z ucha.")
         else:
             st.warning("💥 DACHOWANIE ARTYSTYCZNE! Ale spokojnie – wypadki zdarzają się najlepszym XD")
 
@@ -352,30 +355,31 @@ with tab3:
     if energia < 30:
         mood_msg = "🪫 <b>Tryb regeneracji (0–29%):</b> Zero wysiłku. Koc-tortilla, piwko/kawa, Szkolna 17 w tle i odpoczynek od ludzi (telefon w kąt)."
         pool = [
-            "📺 <b>Seans Szkolnej 17</b> – totalne odmóżdżenie po ciężkim dniu z rodzinkami w gastro.",
-            "🍺 <b>Garage cytrynowy + cisza</b> – ja mogę pisać głupoty, a Ty tylko odpoczywasz.",
-            "🛌 <b>Tryb Purrito</b> – zwinięcie się w koc, kwaśne żelki i zero myślenia o fakturach."
+            "📺 <b>Seans Szkolnej 17</b> – Major gotuje („dobrze przyprawiłem?”), afera kubkowa i totalne odmóżdżenie po gastro.",
+            "🍺 <b>Garage cytrynowy + cisza</b> – zero dzwonienia z roboty, jak ktoś zadzwoni to odbierasz: „HALO HALO, ODCZEP SIĘ ODE MNIE”.",
+            "🛌 <b>Tryb Purrito</b> – zwinięcie się w koc, kwaśne żelki i wyjazd mentalny do Choroszczy."
         ]
     elif energia <= 70:
         mood_msg = "⚡ <b>Tryb chill (30–70%):</b> Idealnie na spokojne posiedzenie, kopkę albo wymianę nutek."
         pool = [
             "⛏️ <b>Szybka kopka / przetapianie żelaza</b> – ja stoję przed wejściem i dotrzymuję Ci towarzystwa.",
-            "🎵 <b>Wymiana nut z NFS i metalu</b> – wrzucamy po 3 kawałki i sprawdzamy, co lepiej masuje mózg.",
-            "🍝 <b>Gastro Chill</b> – wjeżdża makaron puttanesca albo łupacz z woka i luźna gadka."
+            "🎵 <b>Wymiana nut z NFS, metalu i Majora</b> – wrzucamy po 3 kawałki i sprawdzamy, co lepiej masuje mózg.",
+            "🍝 <b>Gastro Chill</b> – makaron puttanesca albo łupacz z woka (tylko dobrze przyprawiony, żeby nie wzywać Sanepiku)."
         ]
     else:
-        mood_msg = "🔥 <b>Tryb Full Power (71–100%):</b> Pora uziemić paru poczutych albo rozwalić lawetę na słupie!"
+        mood_msg = "🔥 <b>Tryb Full Power (71–100%):</b> Pora uziemić paru poczutych albo pouczyć mnie driftu!"
         pool = [
+            "🏎️ <b>Szkoła driftu moim nowym autem</b> – Ty uczysz mnie latać bokiem na LV, a ja próbuję nie owinąć się o pierwszą latarnię.",
             "🚚 <b>Konwój lawetami na PRPG</b> – Ty prowadzisz, ja staram się nie rozwalić odpisując na DC.",
-            "🚓 <b>Prowokacja SAPD</b> – wbijamy kolejne punkty do bilansu (tym razem tankujemy auto wcześniej).",
-            "🏎️ <b>Drift randka na przecho LV</b> – pokazujesz skilla bokiem, byle bez salta przy siedzibie firmy."
+            "🚓 <b>Prowokacja SAPD</b> – wbijamy kolejne punkty do bilansu (tym razem wyłanczamy ponpe po tankowaniu)."
         ]
 
     st.markdown(f'<div class="card">{mood_msg}</div>', unsafe_allow_html=True)
 
     st.subheader("🎰 Losuj konkretny plan na dziś")
     all_activities = pool + [
-        "🧠 <b>Infinite IQ Talk</b> – gadamy o głupotach aż dobijemy razem +2 pkt IQ ponad pana doktora psychologii."
+        "🧠 <b>Infinite IQ Talk</b> – gadamy o głupotach aż dobijemy razem +2 pkt IQ ponad pana doktora psychologii.",
+        "🎙️ <b>Kandydat na kandydata</b> – przegląd najgłubszych klasyków ze Szkolnej 17 (pingwinówka opcjonalnie)."
     ]
 
     if st.button("🎲 Losuj aktywność pod obecny humor"):
@@ -391,7 +395,7 @@ with tab3:
 # ==========================================
 with tab4:
     st.subheader("🎧 Nasze wrzutki (YT / YT Music)")
-    st.write("Kawałki, które się przewijały przez ostatnie tygodnie – od klasyków z NFS po nocne wrzutki:")
+    st.write("Kawałki, które się przewijały przez ostatnie tygodnie – od NFS po klasyki ze Szkolnej 17:")
 
     tracks = {
         "Avenged Sevenfold – Blinded in Chains (NFS Most Wanted)": "https://www.youtube.com/watch?v=TYgxM_suaUw",
@@ -409,6 +413,11 @@ with tab4:
         "JP THE WAVY – Neo Gal Wop (tłusty japoński bit XD)": "https://www.youtube.com/watch?v=nEIPedZCEFE",
         "Chinese Rap (klasyczek)": "https://www.youtube.com/watch?v=rShjZ_op1V8",
         "Mongolian Jingle Bells (easter egg na salę)": "https://www.youtube.com/watch?v=pXcEZlLJF0g",
+        "Major śpiewa (stanik na scenę)": "https://www.youtube.com/watch?v=33V3BLo0m1M",
+        "Major Suchodolski – Dobrze przyprawiłem": "https://www.youtube.com/watch?v=5Wsi8p9Oibs",
+        "Krzysztof Kononowicz – HALO HALO": "https://www.youtube.com/watch?v=LqkdhdkR84M",
+        "Kononowicz w stroju biedronki": "https://www.youtube.com/watch?v=7CJhaFEyy3c",
+        "Klocuch – Durny babsztyl": "https://www.youtube.com/watch?v=Mcrr4fvvAbk",
         "DJ jebany śmieć (Major Suchodolski remix)": "https://www.youtube.com/watch?v=cfmLOU4O6Vg",
     }
 
@@ -429,10 +438,12 @@ with tab4:
     • <a href="https://www.youtube.com/watch?v=LJsQEaJUzIQ" target="_blank">Static-X – Love Dump</a><br>
     • <a href="https://www.youtube.com/watch?v=QoNxQOvjAAY" target="_blank">The Warning – Automatic Sun</a><br>
     • <a href="https://www.youtube.com/watch?v=Bjadoqjdz2c" target="_blank">Nomy – Cocaine</a><br><br>
-    <b>🤡 Kącik Konesera Kultury:</b><br>
-    • <a href="https://www.youtube.com/watch?v=nEIPedZCEFE" target="_blank">JP THE WAVY – Neo Gal Wop</a><br>
-    • <a href="https://www.youtube.com/watch?v=pXcEZlLJF0g" target="_blank">Mongolian Jingle Bells</a><br>
-    • <a href="https://www.youtube.com/watch?v=cfmLOU4O6Vg" target="_blank">DJ jebany śmieć (Major Suchodolski remix)</a>
+    <b>🤡 Szkolna 17 &amp; Kącik Konesera Kultury:</b><br>
+    • <a href="https://www.youtube.com/watch?v=33V3BLo0m1M" target="_blank">Major śpiewa</a> &amp; <a href="https://www.youtube.com/watch?v=5Wsi8p9Oibs" target="_blank">Dobrze przyprawiłem</a><br>
+    • <a href="https://www.youtube.com/watch?v=LqkdhdkR84M" target="_blank">Kononowicz – HALO HALO</a> &amp; <a href="https://www.youtube.com/watch?v=7CJhaFEyy3c" target="_blank">Strój biedronki</a><br>
+    • <a href="https://www.youtube.com/watch?v=cfmLOU4O6Vg" target="_blank">DJ jebany śmieć (Major Suchodolski remix)</a><br>
+    • <a href="https://www.youtube.com/watch?v=Mcrr4fvvAbk" target="_blank">Klocuch – Durny babsztyl</a> &amp; <a href="https://www.youtube.com/watch?v=pXcEZlLJF0g" target="_blank">Mongolian Jingle Bells</a><br>
+    • <a href="https://www.youtube.com/watch?v=nEIPedZCEFE" target="_blank">JP THE WAVY – Neo Gal Wop</a> &amp; <a href="https://www.youtube.com/watch?v=rShjZ_op1V8" target="_blank">Chinese Rap</a>
     </div>
     """, unsafe_allow_html=True)
 
@@ -464,4 +475,54 @@ with tab5:
     <div class="card">
     <b>Osiągnięcia odblokowane w ostatnim czasie:</b><br>
     ✅ <i>Roztopienie lodowca</i> – rzadkość, bo zazwyczaj mam wyjebane w ludzi<br>
-    ✅ <i>Gastro Uniwersum</i> – poznanie Oksanki, Wikinga i „Marysiu
+    ✅ <i>Gastro Uniwersum</i> – poznanie Oksanki, Wikinga i „Marysiu, nie mówię Ci jak masz żurek doprawiać”<br>
+    ✅ <i>Szkolna 17 Core</i> – afera kubkowa, „HALO HALO”, „dobrze przyprawiłem?” i bilet w jedną stronę do Choroszczy<br>
+    ✅ <i>Anty-Sanepik</i> – „jaki sanepik?!” i wywózka brokułów na kukirinie<br>
+    ✅ <i>Infinite IQ Talk</i> – gadanie do 2–3 w nocy, a potem zdychamy rano przed robotą
+    </div>
+    """, unsafe_allow_html=True)
+
+    if st.button("🗣️ Wylosuj złoty cytat"):
+        quotes = [
+            "„Aa... sanepik? JAKI SANEPIK?!”",
+            "„HALO HALO, CZŁOWIEKU ODCZEP SIĘ ODE MNIE!”",
+            "„Przed odłożeniem węża wyłoncz ponpe!”",
+            "„Towarzyszko, jak będziecie na lokalu to wyślijcie stany, spasiba.”",
+            "„Dobrze przyprawiłem? Afera kubkowa będzie!”",
+            "„Ostatni chuj polski, kandydat na kandydata.”",
+            "„Oguem całe te, bóg zapłać i nara frajerom.”"
+        ]
+        st.session_state.last_quote = random.choice(quotes)
+
+    if st.session_state.last_quote:
+        st.info(st.session_state.last_quote)
+
+# ==========================================
+# ZAKŁADKA 6: UKRYTA WIADOMOŚĆ NA KŁÓDKĘ
+# ==========================================
+with tab6:
+    st.subheader("🔒 Bez presji")
+    st.write("Nie będzie żadnej ściany tekstu, żeby Cię głowa nie rozbolała :3 Otwórz jak będziesz mieć nastrój.")
+
+    secret_key = st.text_input(
+        "🔑 Podaj hasło (podpowiedź: „jaki ...?!” – czyli kto grozi kontrolą w gastro):",
+        type="password",
+        placeholder="wpisz tutaj..."
+    )
+
+    if secret_key:
+        if secret_key.strip().lower() in ["sanepik", "sanepid"]:
+            st.success("🔓 Odblokowano!")
+            st.markdown("""
+            <div class="card">
+            Hi princess,<br><br>
+            W zasadzie to nie umiem w krótkie formy, ale dla Ciebie się postaram...<br>
+            Chciałam Ci tylko powiedzieć, że bardzo się cieszę, że wróciłyśmy po tych 2 latach i że mamy taki kontakt, jaki mamy.<br><br>
+            Wiesz, że ja zazwyczaj mam wyjebane w ludzi i trzymam dystans, ale przy Tobie po prostu mam spokój w głowie i mogę być sobą.
+            Dziękuję za wszystkie rozmowy do rana, wspólne lawety, pościgi i za to, że nie uciekasz, jak czasem za bardzo overthinkuję.<br><br>
+            Step by step, bez żadnej presji – fajnie, że jesteś. 💜<br><br>
+            <b>— Aleksja</b>
+            </div>
+            """, unsafe_allow_html=True)
+        else:
+            st.error("Nie to słowo – podpowiedź: „aa.. sanepik?? JAKI ...?!” 😉")
