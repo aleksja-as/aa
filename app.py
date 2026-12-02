@@ -115,8 +115,10 @@ if not st.session_state.authenticated:
 
     pwd_input = st.text_input("Hasło dostępu:", type="password", placeholder="••••")
     if st.button("🔓 Wejdź na serwer"):
-        if hmac.compare_digest(pwd_input.strip().lower(), APP_PASSWORD.strip().lower()):
-            st.session_state.authenticated = True
+if hmac.compare_digest(
+            pwd_input.strip().lower().encode("utf-8"),
+            APP_PASSWORD.strip().lower().encode("utf-8")
+        ):            st.session_state.authenticated = True
             st.rerun()
         else:
             st.error("Nieprawidłowe hasło. Mustwiny z SAPD i konfidenci z ucha nie mają tu wstępu XD")
