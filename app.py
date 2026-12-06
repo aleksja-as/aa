@@ -5,9 +5,9 @@ import time
 from datetime import datetime
 import streamlit as st
 
-st.set_page_config(page_title="PRPG: 4-Year Patch", page_icon="🚗", layout="centered")
+st.set_page_config(page_title="4 Lata Znajomości • Patch", page_icon="🚗", layout="centered")
 
-APP_VERSION = "v9_4year_anniversary"
+APP_VERSION = "v10_just_us"
 
 # ==========================================
 # STYLE: CIEMNY MOTYW + FIOLET + CUSTOM HUD
@@ -200,7 +200,7 @@ def reset_mine_state():
     st.session_state.mine_kg = 0
     st.session_state.mine_energy = 100
     st.session_state.mine_mta = 100
-    st.session_state.mine_msg = "Stoję przed wejściem na kopalnię LV i pilnuję, żeby nikt Cię nie zaczepiał :3"
+    st.session_state.mine_msg = "Aleksja: Stoję przed wejściem na kopalnię LV i pilnuję, żeby nikt Cię nie zaczepiał :3"
     st.session_state.mine_crashed = False
     st.session_state.mine_round_won = False
 
@@ -212,7 +212,6 @@ def reset_all_state():
     st.session_state.selected_voucher = None
     st.session_state.voucher_note = ""
     st.session_state.last_roll = None
-    st.session_state.last_gastro_relief = None
     st.session_state.last_quote = None
     st.session_state.sapd_wins = 3
     # Flagi progresji
@@ -242,17 +241,17 @@ except Exception:
 ADMIN_PASSWORD = "aleksja"
 
 if not st.session_state.authenticated:
-    st.title("🔒 PRPG: Strefa Prywatna")
+    st.title("🔒 Strefa Prywatna: Arizona & Aleksja")
     st.markdown("""
     <div class="card">
-    <h4>Wstęp tylko dla Pani Menadżer (ID: 173)</h4>
-    Żadne dane nie wyciekają na forum ani na /g, obiecuję (2FA od Aleksji czuwa :3)<br>
-    <i>Podpowiedź: co przywlekłam z morza pod Twój dom w Las Venturas?</i>
+    <h4>Wstęp tylko dla Pani Menadżer</h4>
+    Żadne dane nie wyciekają na forum ani na /g, obiecuję (Arizona's Authenticator od Aleksji czuwa :3)<br>
+    <i>Podpowiedź: co przypomniałaś mi na samym starcie po powrocie („there's no ...”), a ja mam to nadal?</i>
     </div>
     """, unsafe_allow_html=True)
 
     pwd_input = st.text_input("Hasło dostępu:", type="password", placeholder="••••")
-    if st.button("🔓 Wejdź na serwer"):
+    if st.button("🔓 Wejdź do środka"):
         cleaned = pwd_input.strip().lower().encode("utf-8")
         if hmac.compare_digest(cleaned, APP_PASSWORD.strip().lower().encode("utf-8")):
             st.session_state.authenticated = True
@@ -268,7 +267,7 @@ if not st.session_state.authenticated:
             st.session_state.sapd_wins = 4
             st.rerun()
         else:
-            st.error("Nieprawidłowe hasło. Bebek, VineeK i mustwiny z SAPD nie mają tu wstępu XD")
+            st.error("Nieprawidłowe hasło. Mustwiny z SAPD nie mają tu wstępu XD")
     st.stop()
 
 # ==========================================
@@ -305,8 +304,8 @@ with st.sidebar:
             <div class="rpg-avatar">👑</div>
             <div>
                 <div style="font-size:1.1rem; font-weight:700; color:#ffffff; line-height:1.1;">Arizona</div>
-                <div style="font-size:0.8rem; color:#c77dff;">ID: 173 • @ara.2363</div>
-                <div style="font-size:0.72rem; color:#80ffdb; margin-top:2px;">● ONLINE • 4 LATA PATCH</div>
+                <div style="font-size:0.8rem; color:#c77dff;">@ara.2363 • Supernowa</div>
+                <div style="font-size:0.72rem; color:#80ffdb; margin-top:2px;">● 4 LATA ZNAJOMOŚCI</div>
             </div>
         </div>
         <div style="margin-bottom:10px;">
@@ -331,22 +330,21 @@ with st.sidebar:
             <div class="bar-wrap"><div class="bar-fill-purple" style="width:99%;"></div></div>
             <div style="display:flex; justify-content:space-between;"><span>Cierpliwość do moich alt-tabów</span><span>95%</span></div>
             <div class="bar-wrap"><div class="bar-fill-green" style="width:95%;"></div></div>
-            <div style="display:flex; justify-content:space-between;"><span>Tolerancja na „haha” i Bebka</span><span>0%</span></div>
-            <div class="bar-wrap"><div class="bar-fill-red" style="width:4%;"></div></div>
+            <div style="display:flex; justify-content:space-between;"><span>Dbanie o prywatność</span><span>100%</span></div>
+            <div class="bar-wrap"><div class="bar-fill-purple" style="width:100%;"></div></div>
         </div>
         <div style="font-size:0.78rem; color:#d8cce8; padding-top:10px; border-top:1px solid rgba(157,78,221,0.25);">
             <div style="font-size:0.72rem; color:#a99bc7; margin-bottom:4px;">MISJE DO ODBLOKOWANIA FINAŁU:</div>
             {status_icon(st.session_state.quest_done)} Quest + Voucher<br>
             {status_icon(st.session_state.chase_won)} Pościg z SAPD (4:0)<br>
             {status_icon(st.session_state.mine_done)} Nocka na Kopalni (2000 kg)<br>
-            {status_icon(st.session_state.quiz_done)} Quiz „Kto to powiedział?”
+            {status_icon(st.session_state.quiz_done)} Quiz „Ty czy Ja?”
         </div>
         <div style="margin-top:10px; padding-top:10px; border-top:1px solid rgba(157,78,221,0.25);">
-            <div style="font-size:0.72rem; color:#a99bc7; margin-bottom:4px;">GARAŻ &amp; LORE:</div>
+            <div style="font-size:0.72rem; color:#a99bc7; margin-bottom:4px;">NASZE LORE:</div>
             <span class="pill">🚗 Golf</span>
-            <span class="pill">🏎️ Infek</span>
             <span class="pill">🚙 Sultan</span>
-            <span class="pill">🏠 Domek LV</span>
+            <span class="pill">🏠 Domek LV (&gt;1kk)</span>
             <span class="pill">🌾 „Na pole!”</span>
             <span class="pill">💐 Fioletowe lilie</span>
         </div>
@@ -363,19 +361,18 @@ with st.sidebar:
 # ==========================================
 # NAGŁÓWEK GŁÓWNY
 # ==========================================
-st.title("🚗 PRPG: 4-Year Anniversary Hub")
-st.caption("Patch: Comeback as hell (4 lata od Racing Clubu • 2 lata AFK) | Dla: **(173) Arizona** | Od: **Aleksji**")
+st.title("🚗 4 Lata Znajomości: Patch Comeback")
+st.caption("Od **Aleksji** dla **Arizony** | 4 lata od pierwszego spotkania (2 lata przerwy, najlepszy powrót)")
 
 def tab_label(name, unlocked):
     return name if unlocked else f"🔒 {name}"
 
-tab1, tab2, tab3, tab4, tab5, tab6, tab7, tab8 = st.tabs([
+tab1, tab2, tab3, tab4, tab5, tab6, tab7 = st.tabs([
     "🎮 Quest",
     tab_label("Pościg 4:0", st.session_state.quest_done),
     tab_label("Kopalnia 2t", st.session_state.quest_done),
-    tab_label("Kto to powiedział?", st.session_state.quest_done),
-    tab_label("Mood & Gastro", st.session_state.quest_done),
-    tab_label("Playlista", st.session_state.quest_done),
+    tab_label("Ty czy Ja?", st.session_state.quest_done),
+    tab_label("Mood & Plan", st.session_state.quest_done),
     tab_label("Nasze Lore", st.session_state.chase_won),
     tab_label("Wiadomość", all_done),
 ])
@@ -390,7 +387,7 @@ def show_locked_box(reason):
     """, unsafe_allow_html=True)
 
 # ==========================================
-# ZAKŁADKA 1: QUEST + VOUCHERY STRICTE PRPG
+# ZAKŁADKA 1: QUEST + VOUCHERY
 # ==========================================
 with tab1:
     progress = min(st.session_state.step / 4, 1.0)
@@ -399,45 +396,46 @@ with tab1:
     if st.session_state.step == 0:
         st.markdown("""
         <div class="card">
-        <h4>🎂 Dzisiaj mijają dokładnie 4 lata!</h4>
-        Od Racing Clubu na PRPG, przez 2 lata kompletnego AFK, aż po wielkie „comeback as hell” i wspólne noce na serwerze.<br><br>
-        Zanim odblokujesz gry, archiwa i rocznicowy prezent, przejdź krótki quest startowy. Zero ścian tekstu, żeby głowa nie rozbolała :3
+        <h4>🎂 Dzisiaj mijają 4 lata, odkąd się znamy!</h4>
+        Od Racing Clubu na PRPG, przez 2 lata przerwy bez kontaktu, aż po „comeback as hell” i znowu gadanie do rana.<br><br>
+        Kiedy jesteś w pracy, ja siedzę u siebie i czekam aż wrócisz do siebie – a w międzyczasie przygotowałam dla Ciebie ten mały prezent.
+        Zero ścian tekstu, żeby głowa nie rozbolała :3
         </div>
         """, unsafe_allow_html=True)
-        if st.button("🚀 Odpal rocznicową weryfikację"):
+        if st.button("🚀 Odpal rocznicowy quest"):
             st.session_state.step = 1
             st.rerun()
 
     elif st.session_state.step == 1:
-        st.subheader("Etap 1/4: Początki & Rutyna na PRPG")
-        st.write("4 lata temu na linii startu Racing Clubu, a dzisiaj na serwerze. Co robi (173) Arizona po zalogowaniu?")
+        st.subheader("Etap 1/4: Początki & Rutyna")
+        st.write("4 lata temu na linii startu Racing Clubu, a teraz po powrocie na serwer. Co robi Arizona po wejściu do gry?")
         if st.button("⛏️ Kopie 2–4 tony żelaza na kopce („AHH SMELTINGGG hiec putniczy”), zanim MTA wywali crasha"):
             st.session_state.step = 2
             st.rerun()
         if st.button("🚓 Robi pościg z SAPD (które przez 4 lata myślało, że jest chłopem) i wbija 3:0"):
             st.session_state.step = 2
             st.rerun()
-        if st.button("☕ Pisze „zamoczyć stopy w kawie jak zawsze???” i jedzie zbierać gziby przed pracą"):
+        if st.button("☕ Rzuca na czacie „czy pani zamoczyć stopy w kawie jak zawsze?” i idzie po kolejną kofeinę"):
             st.session_state.step = 2
             st.rerun()
 
     elif st.session_state.step == 2:
-        st.subheader("Etap 2/4: Comeback & Królowa Szos")
-        st.write("Mijają 2 lata przerwy. Wracasz z tekstem „there's no pątą”, a chwilę później stoję godzinę lawetą rozjebana na słupie. Co się dzieje?")
-        if st.button("🚤 Odpowiadam „ja mam go nadal”, a laweta stoi na słupie, bo Ci kurwa odpisuję na DC XD"):
+        st.subheader("Etap 2/4: Nasz Comeback")
+        st.write("Wracasz po 2 latach z tekstem „there's no pątą”, a chwilę później stoję godzinę lawetą rozjebana na słupie. Co się wtedy dzieje?")
+        if st.button("🚤 Aleksja: „Ja mam go nadal......”, a laweta stoi na słupie, bo Ci kurwa odpisuję na DC XD"):
             st.session_state.step = 3
             st.rerun()
-        if st.button("🚙 W tym czasie Ty lecisz bokiem Sultanem i gasisz .kwiatu: „prawie = widziałam cie = uważam”"):
+        if st.button("💤 Aleksja: W tym czasie czekam u siebie aż wrócisz z pracy, żebyśmy mogły nadrobić cały dzień"):
             st.session_state.step = 3
             st.rerun()
 
     elif st.session_state.step == 3:
-        st.subheader("Etap 3/4: Prywatność & Serwerowe Zoo")
-        st.write("Nie chcesz pobierać podejrzanych apek do 2FA pod kalendarz adwentowy, a w międzyczasie Bebek spami „myszko nie pisz tak be”. Reakcja?")
-        if st.button("🔐 Aleksja siada w kod na 3h i pisze Ci własny „Arizona's Authenticator” (lepszy od Tigera Bonzo)"):
+        st.subheader("Etap 3/4: Zaufanie & Prywatność")
+        st.write("Nie chcesz pobierać podejrzanych apek do 2FA pod kalendarz adwentowy, bo dbasz o prywatność. Jak reaguje Aleksja?")
+        if st.button("🔐 Aleksja siada w kod na 3 godziny i pisze Ci własny „Arizona's Authenticator” (lepszy od Tigera Bonzo)"):
             st.session_state.step = 4
             st.rerun()
-        if st.button("🤬 Jazda z oblechem (Owenosik mode), a potem „idź spać głupku, bo się zajebiesz” o 2:40 w nocy"):
+        if st.button("💜 Arizona pobiera program mimo alertów Windowsa, a potem pisze: „to coś chyba znaczy”"):
             st.session_state.step = 4
             st.rerun()
 
@@ -445,25 +443,25 @@ with tab1:
         st.markdown("""
         <div class="card">
         <h3>🎉 Quest rocznicowy ukończony w 100%</h3>
-        Wybierz i wygeneruj swój voucher na PRPG poniżej, żeby odblokować <b>Pościg 4:0</b>, <b>Kopalnię</b>, <b>Quiz</b>, <b>Mood &amp; Gastro</b> i <b>Playlistę</b>!
+        Wybierz i wygeneruj swój voucher poniżej, żeby odblokować <b>Pościg 4:0</b>, <b>Kopalnię</b>, <b>Quiz „Ty czy Ja?”</b> oraz <b>Mood &amp; Plan</b>!
         </div>
         """, unsafe_allow_html=True)
 
         voucher = st.radio(
-            "Dostępne vouchery na Project RPG:",
+            "Wybierz voucher z okazji 4 lat znajomości:",
             [
-                "🏎️ Lekcja driftu moim nowym autem na przecho / strefie LV (Ty mnie uczysz latać bokiem, bo nie umiem, a ja staram się nie skasować żadnej latarni)",
+                "🏎️ Lekcja driftu moim nowym autem na strefie do driftu / na torze (Ty mnie uczysz latać bokiem, a ja staram się nie skasować żadnej barierki)",
                 "🚓 Wspólny pościg z SAPD o 4:0 (Ty za kółkiem jak szef, ja na prawym jako DJ z NFS i nie dotykam kierownicy)",
                 "🚚 Konwój lawetami na górze LV (Ty prowadzisz bezbłędnie z przodu, a ja z tyłu obiecuję nie stanąć rozjebana na słupie odpisując Ci na DC)",
-                "⛏️ Nocka na kopalni + prywatna obstawa (Ty kopiesz swoje tony żelaza do pieca, a ja stoję przed wejściem i pilnuję)",
-                "📸 Sesja Twoich furek (Infek / Sultan / Stallion) + dedykowana grafika / awatar zrobiony specjalnie dla Ciebie"
+                "⛏️ Nocka na kopalni + prywatna obstawa (Ty kopiesz swoje tony żelaza na nasz domek za ponad 1kk, a ja stoję przed wejściem i pilnuję)",
+                "📸 Sesja zdjęciowa Twojego auta + dedykowana grafika / awatar zrobiony przeze mnie specjalnie dla Ciebie"
             ]
         )
 
         custom_note = st.text_input(
-            "Dopisek własny (opcjonalnie – np. kiedy odbieramy albo jakie auto bierzemy):",
+            "Dopisek własny (opcjonalnie – np. kiedy po pracy odbieramy):",
             value=st.session_state.voucher_note,
-            placeholder="np. po robocie o 22, bez zamulania na słupie XD"
+            placeholder="np. jak wrócę z pracy i zjem makaron XD"
         )
 
         if st.button("🎁 Generuj kartę vouchera i odblokuj gry"):
@@ -474,18 +472,18 @@ with tab1:
             st.rerun()
 
         if st.session_state.selected_voucher:
-            code_id = f"#PRPG-4Y-{abs(hash(st.session_state.selected_voucher)) % 9000 + 1000}"
+            code_id = f"#4LATA-{abs(hash(st.session_state.selected_voucher)) % 9000 + 1000}"
             note_html = f"<br><b>Dopisek:</b> <i>{st.session_state.voucher_note}</i>" if st.session_state.voucher_note else ""
             st.markdown(f"""
             <div class="voucher-card">
                 <div style="display:flex; justify-content:space-between; align-items:center;">
-                    <span style="color:#c77dff; font-weight:700; letter-spacing:1px;">OFICJALNY VOUCHER • 4 LATA PRPG</span>
+                    <span style="color:#c77dff; font-weight:700; letter-spacing:1px;">OFICJALNY VOUCHER • 4 LATA ZNAJOMOŚCI</span>
                     <span style="background:#3c096c; padding:3px 10px; border-radius:20px; font-size:0.8rem;">{code_id}</span>
                 </div>
                 <h4 style="margin-top:12px; color:#ffffff;">{st.session_state.selected_voucher}</h4>
                 <p style="margin-bottom:0; color:#d8cce8; font-size:0.9rem;">
-                    <b>Właściciel:</b> (173) Arizona &nbsp;|&nbsp; <b>Realizacja:</b> Project RPG (MTA){note_html}<br>
-                    <i>Zrób screena tej karty i rzuć na DC, kiedy odpalamy akcję 🙂‍↔️ (Nowe zakładki są już odblokowane na górze!)</i>
+                    <b>Dla:</b> Arizona &nbsp;|&nbsp; <b>Od:</b> Aleksji{note_html}<br>
+                    <i>Zrób screena tej karty i wyślij mi na DC, jak wrócisz z pracy – realizujemy 🙂‍↔️ (Nowe zakładki są już odblokowane na górze!)</i>
                 </p>
             </div>
             """, unsafe_allow_html=True)
@@ -500,44 +498,44 @@ with tab1:
 # ==========================================
 CHASE_EVENTS = [
     {
-        "title": "🚙 .kwiatu na prawym pasie",
-        "desc": "Dostajesz /pm: 'uwazaj tym sultanikiem trohu'. Odpisujesz 'prawie = widziałam cie = uważam', a z tyłu już wyje SAPD!",
+        "title": "🚓 Radiowozy na ogonie w LV",
+        "desc": "Syreny wyją tuż za zderzakiem. Aleksja krzyczy z fotela pasażera, ale zgodnie z umową nawet nie dotyka kierownicy!",
         "tag": "auto"
     },
     {
         "title": "📸 Blokada przed Siedzibą Firmy",
-        "desc": "Mustwiny rozstawiły kolczatki przy zjeździe w LV. Ja krzyczę z fotela pasażera, ale nie dotykam kierownicy!",
+        "desc": "Mustwiny z SAPD rozstawiły kolczatki na wyjeździe. Czas pokazać, kto tu przez 4 lata wodził ich za nos!",
         "tag": "block"
     },
     {
         "title": "🥔 Ziemniakowe MTA ma laga",
-        "desc": "FPS-y właśnie chrupnęły ('UHHH UHHH IM GONNA DIEE') tuż przed ostrym zakrętem w Las Venturas!",
+        "desc": "FPS-y właśnie chrupnęły („UHHH UHHH IM GONNA DIEE”) tuż przed ostrym zakrętem w Las Venturas!",
         "tag": "lag"
     },
     {
-        "title": "🤢 Bebek spami na /pm",
-        "desc": "W trakcie ucieczki wyskakuje wiadomość: 'myszko nie pisz tak be'. Trzeba cisnąć gaz, żeby uciec od tego krindżu!",
+        "title": "💸 Mandat? Nie dzisiaj!",
+        "desc": "Potrzebujemy ponad 1kk na nasz domek w LV (oczywiście z Twojej kieszeni, bo ja jestem biedna XD). Nie dajemy im ani grosza!",
         "tag": "auto"
     },
     {
         "title": "⛽ Kontrolka rezerwy",
-        "desc": "Paliwo leci w dół, a po prawej stronie mija nas stacja paliw z napisem: 'Przed odłożeniem węża wyłoncz ponpe!'",
+        "desc": "Paliwo leci w dół, a po prawej stronie mija nas stacja paliw z napisem: „Przed odłożeniem węża wyłoncz ponpe!”",
         "tag": "fuel"
     },
     {
         "title": "🔊 Refren z NFS Most Wanted",
-        "desc": "Puszczam z prawego fotela 'Blinded in Chains' na pełną, aż samo dociska pedał gazu do podłogi.",
+        "desc": "Aleksja puszcza z prawego fotela „Blinded in Chains” na pełną, aż samo dociska pedał gazu do podłogi.",
         "tag": "music"
     },
     {
         "title": "🛴 Brokuł na Kukirinie!",
-        "desc": "Na środek drogi wjeżdża brokuł na elektrycznej hulajnodze („HEJTUJESZ KUKURINA”). Trzeba go ominąć albo zgarnąć jak w GTA!",
+        "desc": "Na środek drogi wjeżdża brokuł na elektrycznej hulajnodze („HEJTUJESZ KUKURINA”). Ominąć czystym driftem czy dodać gazu?",
         "tag": "block"
     },
     {
-        "title": "📢 Mirek_BeBeton na /g",
-        "desc": "Mirek pyta na czacie: 'gdzie masz odwalacza arizone'. SAPD depcze nam po piętach, ale dzisiaj wbijamy 4:0!",
-        "tag": "auto"
+        "title": "💬 Powiadomienie na DC",
+        "desc": "Aleksja wysyła Ci z prawego fotela tylko jedno „meow”. Śmiejesz się pod nosem, ale oczy na drogę – musimy wbić 4:0!",
+        "tag": "music"
     },
 ]
 
@@ -554,7 +552,7 @@ def apply_chase_move(move_type):
         st.session_state.chase_hp -= hp_loss
         st.session_state.chase_stars = min(5, st.session_state.chase_stars + 1)
         st.session_state.chase_log.append(
-            f"<b>Tura {turn} (Nitro):</b> Odjazd +{dist_gain}% | Paliwo -{fuel_loss}% | Auto -{hp_loss}%"
+            f"<b>Tura {turn} (Nitro):</b> Odjechałaś +{dist_gain}% | Paliwo -{fuel_loss}% | Auto -{hp_loss}%"
         )
 
     elif move_type == "drift":
@@ -586,7 +584,7 @@ def apply_chase_move(move_type):
         st.session_state.chase_dist -= dist_loss
         st.session_state.chase_hp = min(100, st.session_state.chase_hp + hp_gain)
         st.session_state.chase_log.append(
-            f"<b>Tura {turn} (Stacja):</b> Tankowanie („wyłoncz ponpe!”) +{fuel_gain}% paliwa, SAPD lekko dogoniło (-{dist_loss}% dystansu)."
+            f"<b>Tura {turn} (Stacja):</b> Zatankowałaś („wyłoncz ponpe!”) +{fuel_gain}% paliwa, SAPD lekko się zbliżyło (-{dist_loss}% dystansu)."
         )
 
     st.session_state.chase_dist = max(0, min(100, st.session_state.chase_dist))
@@ -620,8 +618,8 @@ with tab2:
         if not st.session_state.chase_active:
             st.markdown("""
             <div class="hud-box">
-                <h4 style="margin-top:0; color:#e0aaff;">Zasady pościgu (Ty za kółkiem, ja nie dotykam kierownicy)</h4>
-                Wyjeżdżamy z przecho LV z resztką paliwa (<b>40%</b>), za nami syreny SAPD, a ja z prawego fotela puszczam muzę.<br>
+                <h4 style="margin-top:0; color:#e0aaff;">Zasady pościgu (Ty za kółkiem, Aleksja na prawym)</h4>
+                Wyjeżdżamy z LV z resztką paliwa (<b>40%</b>), za nami syreny SAPD, a ja z fotela pasażera puszczam muzę.<br>
                 Dobij dystans ucieczki do <b>100%</b>, żeby wbić <b>4:0</b> i odblokować <b>Archiwum Skilla</b> oraz <b>Nasze Lore</b>!<br><br>
                 <span class="pill">🔥 Nitro: duży odjazd, zjada paliwo</span>
                 <span class="pill">🛞 Drift: Twój skill bokiem, mało paliwa</span>
@@ -641,7 +639,7 @@ with tab2:
             st.markdown(f"""
             <div class="hud-box">
                 <div style="display:flex; justify-content:space-between; align-items:center; margin-bottom:10px;">
-                    <span style="font-weight:700; color:#c77dff;">TURA {st.session_state.chase_turn} • (173) ARIZONA • LV</span>
+                    <span style="font-weight:700; color:#c77dff;">TURA {st.session_state.chase_turn} • ARIZONA &amp; ALEKSJA • LV</span>
                     <span style="color:#fcbf49; font-weight:700; letter-spacing:2px;">{stars_str}</span>
                 </div>
                 <div style="font-size:0.85rem;">
@@ -681,13 +679,13 @@ with tab2:
             else:
                 if st.session_state.chase_outcome == "win":
                     st.balloons()
-                    st.success(f"🏆 ZGUBIONE! WYNIK: {st.session_state.sapd_wins} : 0! Odblokowałaś Archiwum Skilla poniżej oraz zakładkę ⏳ Nasze Lore!")
+                    st.success(f"🏆 ZGUBIŁAŚ ICH! WYNIK: {st.session_state.sapd_wins} : 0! Odblokowałaś Archiwum Skilla poniżej oraz zakładkę Nasze Lore!")
                 elif st.session_state.chase_outcome == "crash":
                     st.error("💥 DACHOWANIE ARTYSTYCZNE! Salto koło siedziby firmy – spróbuj jeszcze raz, żeby wbić 4:0 XD")
                 elif st.session_state.chase_outcome == "empty":
-                    st.warning("⛽ PUSTY BAK! Zgasło w środku LV – następnym razem pit-stop wcześniej XD")
+                    st.warning("⛽ PUSTY BAK! Auto zgasło w środku LV – następnym razem pit-stop wcześniej XD")
                 elif st.session_state.chase_outcome == "busted":
-                    st.warning("🚓 ZABLOKOWANE! Wjechały w 4 radiowozy – spróbuj jeszcze raz, żeby zgarnąć 4:0!")
+                    st.warning("🚓 ZABLOKOWANA! Wjechałaś prosto w radiowozy – spróbuj jeszcze raz, żeby zgarnąć 4:0!")
 
                 if st.button("🔁 Zagraj jeszcze raz"):
                     reset_chase_state()
@@ -717,12 +715,12 @@ with tab2:
 # ZAKŁADKA 3: MINI-GRA NOCKA NA KOPALNI (0 -> 2000 KG)
 # ==========================================
 MINE_CHATS = [
-    "Aleksja przed wejściem: Stoję na czatach, nikt Cię tu nie zaczepi. Kop spokojnie :3",
-    "Aleksja na DC: Halo, żyjesz tam w tym szybie? Bo znowu zamuliłam na lawecie pod słupem XD",
+    "Aleksja: Stoję przed wejściem na kopkę i pilnuję, nikt Cię tu nie zaczepi. Kop spokojnie :3",
+    "Aleksja: Halo, żyjesz tam w tym szybie? Bo znowu zamuliłam na lawecie pod słupem odpisując Ci na DC XD",
     "Aleksja: Jak dobijesz do 2 ton, to daj znać – lecimy do pieca hutniczego („AHH SMELTINGGG hiec putniczy”)!",
     "Aleksja: Uwaga na ziemniaka, bo jak Ci wywali crasha przy 1900 kg po 8h sesji, to się załamiemy XD",
-    "Aleksja: Pamiętaj, żeby odpocząć chwilę jak energia spadnie – bez zajeżdżania się.",
-    "Kopalnia LV: Znowu 40/60 miedzi do żelaza – kopka na 2 lvl to scam, ale nie poddajemy się XD",
+    "Aleksja: Pamiętaj, żeby odpocząć chwilę jak energia spadnie – chcę, żebyś była wyspana i silna.",
+    "Aleksja: Zbieramy ponad 1kk na nasz domek w LV (oczywiście z Twojej kieszeni, bo ja jestem biedna XD).",
 ]
 
 with tab3:
@@ -742,7 +740,7 @@ with tab3:
                 <span style="color:#e0aaff; font-weight:700;">{st.session_state.mine_kg} / 2000 kg</span>
             </div>
             <div style="font-size:0.85rem;">
-                <div style="display:flex; justify-content:space-between;"><span>🪨 Wykopane żelazo (na nasz domek za 800k)</span><span><b>{kg_pct}%</b></span></div>
+                <div style="display:flex; justify-content:space-between;"><span>🪨 Wykopane żelazo (na domek w LV za ponad 1kk)</span><span><b>{kg_pct}%</b></span></div>
                 <div class="bar-wrap"><div class="bar-fill-purple" style="width:{kg_pct}%;"></div></div>
                 <div style="display:flex; justify-content:space-between;"><span>⚡ Energia po robocie</span><span><b>{st.session_state.mine_energy}%</b></span></div>
                 <div class="bar-wrap"><div class="{e_color}" style="width:{st.session_state.mine_energy}%;"></div></div>
@@ -760,7 +758,7 @@ with tab3:
                 reset_mine_state()
                 st.rerun()
         elif st.session_state.mine_round_won:
-            st.success("🔥 AHH SMELTINGGG! 2000 kg w piecu hutniczym! Nocka na kopalni zaliczona – kasa na domek rośnie!")
+            st.success("🔥 AHH SMELTINGGG! 2000 kg w piecu hutniczym! Nocka na kopalni zaliczona – budżet na domek rośnie!")
             if st.button("🔁 Pokop jeszcze raz dla relaksu"):
                 reset_mine_state()
                 st.rerun()
@@ -769,13 +767,13 @@ with tab3:
             with mc1:
                 if st.button("⛏️ Kop spokojnie (+300 kg)"):
                     if st.session_state.mine_energy < 15:
-                        st.session_state.mine_msg = "Za mało energii! Wypij kawę albo weź przerwę na DC."
+                        st.session_state.mine_msg = "Aleksja: Za mało energii! Wypij kawę albo weź chwilę przerwy na DC."
                     else:
                         gain = random.randint(250, 350)
                         st.session_state.mine_kg = min(2000, st.session_state.mine_kg + gain)
                         st.session_state.mine_energy = max(0, st.session_state.mine_energy - random.randint(14, 20))
                         st.session_state.mine_mta = max(0, st.session_state.mine_mta - random.randint(10, 18))
-                        st.session_state.mine_msg = f"Wykopano +{gain} kg! " + random.choice(MINE_CHATS)
+                        st.session_state.mine_msg = f"Wykopałaś +{gain} kg! " + random.choice(MINE_CHATS)
                         if st.session_state.mine_kg >= 2000:
                             st.session_state.mine_done = True
                             st.session_state.mine_round_won = True
@@ -786,7 +784,7 @@ with tab3:
             with mc2:
                 if st.button("🔥 Pełna żyła (+550 kg)"):
                     if st.session_state.mine_energy < 25:
-                        st.session_state.mine_msg = "Nie masz siły walić kilofem na pełnej – łyknij kawy!"
+                        st.session_state.mine_msg = "Aleksja: Nie masz siły walić kilofem na pełnej – łyknij kawy!"
                     else:
                         gain = random.randint(480, 620)
                         st.session_state.mine_kg = min(2000, st.session_state.mine_kg + gain)
@@ -804,37 +802,36 @@ with tab3:
                 if st.button("☕ Przerwa + restart FPS"):
                     st.session_state.mine_energy = min(100, st.session_state.mine_energy + 35)
                     st.session_state.mine_mta = min(100, st.session_state.mine_mta + 40)
-                    st.session_state.mine_msg = random.choice([
-                        "Kawa zaliczona (nie rozlana jak u Oksanki – 'u nas to rodzinne :333'), FPS-y wróciły!",
-                        "Chwila oddechu przed wejściem do szybu. Możesz kopać dalej :3"
-                    ])
+                    st.session_state.mine_msg = "Aleksja: Kawa zaliczona, FPS-y wróciły do normy. Możesz kopać dalej :3"
                     st.rerun()
 
 # ==========================================
-# ZAKŁADKA 4: QUIZ „KTO TO POWIEDZIAŁ?”
+# ZAKŁADKA 4: QUIZ „TY CZY JA?”
 # ==========================================
 QUIZ_QUESTIONS = [
-    {"quote": "„zamoczyć stopy w kawie jak zawsze???”", "author": "Ty (Arizona)"},
-    {"quote": "„myszko nie pisz tak be”", "author": "Bebek"},
-    {"quote": "„OLMA otblkuj, psycha nie psychuje”", "author": "KiszonyOgur"},
-    {"quote": "„klei to Ci sie morda od spermy cwelu”", "author": "Ja (Aleksja)"},
-    {"quote": "„uwazaj tym sultanikiem trohu”", "author": ".kwiatu"},
+    {"quote": "„there's no pątą”", "author": "Ty (Arizona)"},
+    {"quote": "„ja mam go nadal......”", "author": "Ja (Aleksja)"},
+    {"quote": "„btw czemu lawetą stałaś rozjebana na słupie?”", "author": "Ty (Arizona)"},
+    {"quote": "„bo Ci kurwa odpisuję XD”", "author": "Ja (Aleksja)"},
+    {"quote": "„czy pani zamoczyć stopy w kawie jak zawsze?”", "author": "Ty (Arizona)"},
+    {"quote": "„wykąp się w kawie”", "author": "Ja (Aleksja)"},
     {"quote": "„prawie = widziałam cie = uważam”", "author": "Ty (Arizona)"},
-    {"quote": "„Bo Ci kurwa odpisuję XD” (o staniu lawetą na słupie)", "author": "Ja (Aleksja)"},
-    {"quote": "„blik na 10k w ratach i będzie odblokowany na 5 minut okok”", "author": "Ty (Arizona)"},
-    {"quote": "„gdzie masz odwalacza arizone”", "author": "Serwerowe zoo"},
-    {"quote": "„Kurde drifterzy!” (bez powodu na środku drogi)", "author": "Serwerowe zoo"},
-    {"quote": "„ja mam go nadal......” (o pontonie pod domem)", "author": "Ja (Aleksja)"},
-    {"quote": "„Marysiu.. ja ci nie mówie jak masz żurek doprawiać bo ci ufam..”", "author": "Ty (Arizona)"},
+    {"quote": "„aha bo ja nie zainstalowalam gta pzdr”", "author": "Ja (Aleksja)"},
+    {"quote": "„pobrałam od ciebie program który mi wykrywało jako niebezpieczny okej XDD”", "author": "Ty (Arizona)"},
+    {"quote": "„skradłaś mi cały dzień i ja nie ogarnęłam która jest pora”", "author": "Ja (Aleksja)"},
+    {"quote": "„najchętniej to w łóżku obok, wygodne bardzo spodobałoby ci sie”", "author": "Ty (Arizona)"},
+    {"quote": "„nienawidzę 'haha', wolę Twoje 'xD'”", "author": "Ty (Arizona)"},
+    {"quote": "„a ja juz zdazylam sie zakochac w Twoich oczach”", "author": "Ja (Aleksja)"},
+    {"quote": "„mam na to osobny folder z Twoimi zdjęciami”", "author": "Ja (Aleksja)"},
 ]
-QUIZ_AUTHORS = ["Ja (Aleksja)", "Ty (Arizona)", "Bebek", "KiszonyOgur", ".kwiatu", "Serwerowe zoo"]
+QUIZ_AUTHORS = ["Ty (Arizona)", "Ja (Aleksja)"]
 
 with tab4:
     if not st.session_state.quest_done:
         show_locked_box("Najpierw przejdź zakładkę <b>🎮 Quest</b> i wygeneruj swój voucher!")
     else:
-        st.subheader("🗣️ Quiz: Kto to powiedział?")
-        st.write("Traf **5 razy**, żeby odhaczyć to zadanie i zbliżyć się do odblokowania finałowej wiadomości:")
+        st.subheader("🗣️ Quiz: Ty czy Ja?")
+        st.write("Traf **5 razy**, kto rzucił ten tekst na naszym czacie albo w grze, żeby odhaczyć zadanie:")
 
         score = st.session_state.quiz_score
         st.progress(min(score / 5, 1.0))
@@ -848,7 +845,7 @@ with tab4:
                 st.error(msg)
 
         if st.session_state.quiz_round_won:
-            st.success("🎉 5/5 zaliczone! Znasz nasz czat i serwerowe zoo na pamięć XD")
+            st.success("🎉 5/5 zaliczone! Znasz nasze rozmowy na pamięć XD")
             if st.button("🔁 Zagraj w quiz od nowa"):
                 st.session_state.quiz_idx = random.randint(0, len(QUIZ_QUESTIONS) - 1)
                 st.session_state.quiz_score = 0
@@ -859,14 +856,14 @@ with tab4:
             q = QUIZ_QUESTIONS[st.session_state.quiz_idx % len(QUIZ_QUESTIONS)]
             st.markdown(f"""
             <div class="card">
-                <div style="font-size:0.8rem; color:#c77dff; margin-bottom:6px;">CYTAT #{st.session_state.quiz_score + 1}</div>
+                <div style="font-size:0.8rem; color:#c77dff; margin-bottom:6px;">NASZ CYTAT #{st.session_state.quiz_score + 1}</div>
                 <h4 style="margin:0;">{q['quote']}</h4>
             </div>
             """, unsafe_allow_html=True)
 
-            cols = st.columns(3)
+            cols = st.columns(2)
             for idx, author_name in enumerate(QUIZ_AUTHORS):
-                with cols[idx % 3]:
+                with cols[idx]:
                     if st.button(author_name, key=f"quiz_btn_{st.session_state.quiz_idx}_{idx}"):
                         if author_name == q["author"]:
                             st.session_state.quiz_score += 1
@@ -877,141 +874,77 @@ with tab4:
                                 st.session_state.quiz_feedback = ("ok", "Dobrze! 5/5 wbite – zadanie zaliczone 💜")
                                 st.balloons()
                             else:
-                                st.session_state.quiz_feedback = ("ok", f"Trafione! To był(a): {q['author']}")
+                                st.session_state.quiz_feedback = ("ok", f"Trafione! To było: {q['author']}")
                         else:
                             st.session_state.quiz_feedback = ("err", "Pudło XD Spróbuj jeszcze raz!")
                         st.rerun()
 
 # ==========================================
-# ZAKŁADKA 5: MOOD CHECK, PLAN & GASTRO SURVIVAL
+# ZAKŁADKA 5: MOOD CHECK & PLAN NA DZIŚ
 # ==========================================
-GASTRO_RELIEFS = [
-    "🐟 <b>Klient:</b> „Czy fish &amp; chips to kurczak?” (pod spodem napisane ŁUPACZ W CIEŚCIE) → <i>Głęboki wdech, uśmiech Pani Menadżer, w myślach wysyłasz go Golfem na księżyc.</i>",
-    "⏰ <b>Godzina 20:59 (zamykacie o 21):</b> „EE TO PANI POCZEKA AŻ ZJEMY” → <i>Oby mu burger stanął w gardle, a wiking z grilla popatrzył na niego tym swoim spojrzeniem XD</i>",
-    "☕ <b>Oksanka rozlała kawę, za chwilę Ty swoją:</b> „wyglądu na to że u nas to rodzinne :333” → <i>+100 do chęci życia, odwołujesz wizytę w Obi po linkę.</i>",
-    "🍲 <b>Marysia marudzi o faktury i zamówienia:</b> „Marysiu... ja ci nie mówię jak masz żurek doprawiać, bo ci ufam.” → <i>Natychmiastowa cisza i szacunek na kuchni.</i>",
-    "📞 <b>Szef dzwoni znienacka:</b> „Towarzyszko, jak będziecie na lokalu to wyślijcie stany, spasiba!” → <i>Na początku śmieszyło, ale w końcu wracasz do domu na chill.</i>",
-    "🎄 <b>Składanie playlisty na salę:</b> Wrzucasz <i>Mongolian Jingle Bells</i> jako easter egg pomiędzy świąteczne jojczenie i patrzysz, kto pierwszy ogarnie.",
-    "🚁 <b>Plan awaryjny po 30-stce:</b> Rzucasz to wszystko, zostajesz operatorką śmigłowca wojskowego (ja macham drzwiami), albo lecimy Golfem na księżyc!",
-]
-
 with tab5:
     if not st.session_state.quest_done:
         show_locked_box("Najpierw przejdź zakładkę <b>🎮 Quest</b> i wygeneruj swój voucher!")
     else:
-        st.subheader("🔋 Mood Check po robocie / kopce")
+        st.markdown("""
+        <div class="hud-box">
+            <b>🏠 Tryb oczekiwania aktywny</b><br>
+            Wiem, że jesteś teraz w pracy i wrócisz za kilka godzin. Ja siedzę u siebie i czekam na Ciebie – jak już wrócisz do siebie, daj znać, ile masz dziś baterii!
+        </div>
+        """, unsafe_allow_html=True)
+
+        st.subheader("🔋 Mood Check po powrocie z pracy")
         energia = st.slider("Ile masz dzisiaj baterii?", 0, 100, 50)
 
         if energia < 30:
-            mood_msg = "🪫 <b>Tryb regeneracji (0–29%):</b> Zero wysiłku. Koc-tortilla (kitty purrito), telefon w kąt i pełny chill."
+            mood_msg = "🪫 <b>Tryb regeneracji (0–29%):</b> Zero wysiłku. Koc-tortilla (kitty purrito), ja nie męczę za mocno, po prostu sobie odpoczywasz."
             pool = [
-                "🛌 <b>Tryb Purrito</b> – zawijasz się w koc-tortillę, ja nie spamuję za mocno, po prostu sobie odpoczywasz.",
-                "🍺 <b>Garage cytrynowy + zero ludzi</b> – wyciszasz powiadomienia od szefa, Bebka i KiszonyOgura.",
-                "📺 <b>Odmóżdżenie</b> – luźna posiadówka przy Grzegorzu Bobrku na YT, zero presji na cokolwiek."
+                "🛌 <b>Tryb Purrito</b> – zawijasz się u siebie w koc-tortillę, a ja po prostu jestem na DC bez żadnej presji.",
+                "🍺 <b>Garage cytrynowy + pełny luz</b> – wyciszasz telefon po robocie i regenerujesz głowę.",
+                "💤 <b>Szybkie spanko</b> – bez siedzenia na siłę do 3 w nocy, bo jutro też jest dzień."
             ]
         elif energia <= 70:
-            mood_msg = "⚡ <b>Tryb chill (30–70%):</b> Idealnie na spokojną gierkę, kopkę albo wymianę nutek."
+            mood_msg = "⚡ <b>Tryb chill (30–70%):</b> Idealnie na spokojną gierkę, kopkę albo nocne gadanie."
             pool = [
-                "⛏️ <b>Szybka kopka / przetapianie żelaza</b> – Ty kopiesz swoje 2t na nasz domek za 800k, a ja stoję przed wejściem i pilnuję.",
-                "🎵 <b>Wymiana nut z NFS i metalu</b> – wrzucamy po 3 kawałki i sprawdzamy, co najlepiej masuje mózg.",
-                "🚤 <b>Rejs moim pątą pod przecho łódek</b> – sprzedaż rybek i chill na wodzie (bo pątą nadal istnieje!)."
+                "⛏️ <b>Szybka kopka / przetapianie żelaza</b> – Ty kopiesz swoje tony na domek w LV za ponad 1kk, a ja stoję przed wejściem i pilnuję.",
+                "🚤 <b>Rejs moim pątą pod przecho łódek</b> – sprzedaż rybek i chill na wodzie (bo nadal go mam!).",
+                "🧠 <b>Infinite IQ Talk</b> – nasze „meow” → „meow back” i gadanie o wszystkim, przy którym czas leci 10x szybciej."
             ]
         else:
-            mood_msg = "🔥 <b>Tryb Full Power (71–100%):</b> Pora pouczyć mnie driftu albo zrobić dym na PRPG!"
+            mood_msg = "🔥 <b>Tryb Full Power (71–100%):</b> Pora pouczyć mnie driftu na strefie albo zrobić dym na PRPG!"
             pool = [
-                "🏎️ <b>Szkoła driftu moim nowym autem</b> – Ty mnie uczysz latać bokiem na LV, a ja próbuję nie owinąć się o pierwszą latarnię.",
-                "🚚 <b>Konwój lawetami na PRPG</b> – Ty prowadzisz jak szef, ja z tyłu staram się nie zawisnąć na słupie odpisując Ci na DC.",
-                "🚓 <b>Prowokacja SAPD + skoki z Mount Chiliad</b> – wbijamy 4:0 i robimy siarę na /g jak za starych czasów."
+                "🏎️ <b>Szkoła driftu moim nowym autem</b> – lecimy na tor albo strefę do driftu, Ty mnie uczysz, a ja próbuję nie skasować barierki.",
+                "🚚 <b>Konwój lawetami na PRPG</b> – Ty prowadzisz z przodu, ja z tyłu staram się nie zawisnąć na słupie odpisując Ci na DC.",
+                "🚓 <b>Prowokacja SAPD + skoki z Mount Chiliad</b> – wbijamy 4:0 i śmiejemy się na czacie jak za starych czasów."
             ]
 
         st.markdown(f'<div class="card">{mood_msg}</div>', unsafe_allow_html=True)
 
-        c1, c2 = st.columns(2)
-        with c1:
-            st.subheader("🎰 Plan na dziś")
-            all_activities = pool + [
-                "🧠 <b>Infinite IQ Talk</b> – gadamy o głupotach („meow” -> „meow back”), przy których czas spierdala 10x szybciej.",
-                "📸 <b>Sesja furek + grafika</b> – ustawiamy Twoje auta w LV, robię Ci z tego foty albo nowy awatar."
-            ]
-            if st.button("🎲 Losuj aktywność pod humor"):
-                with st.spinner("Losowanie..."):
-                    time.sleep(0.25)
-                st.session_state.last_roll = random.choice(all_activities)
+        st.subheader("🎰 Losuj konkretny plan dla nas dwóch")
+        all_activities = pool + [
+            "📸 <b>Sesja zdjęciowa Twojego auta</b> – ustawiamy furkę w LV i robię Ci z tego ładne ujęcia albo nowy awatar.",
+            "🎧 <b>Nocna posiadówka na DC</b> – Ty w domu po robocie, ja u siebie, i po prostu piszemy bez patrzenia na zegarek."
+        ]
 
-            if st.session_state.last_roll:
-                st.markdown(f'<div class="card">{st.session_state.last_roll}</div>', unsafe_allow_html=True)
+        if st.button("🎲 Losuj aktywność pod obecny humor"):
+            with st.spinner("Losowanie..."):
+                time.sleep(0.25)
+            st.session_state.last_roll = random.choice(all_activities)
 
-        with c2:
-            st.subheader("🚨 Gastro Antystres")
-            if st.button("💥 Wkurwili mnie w robocie!"):
-                st.session_state.last_gastro_relief = random.choice(GASTRO_RELIEFS)
-
-            if st.session_state.last_gastro_relief:
-                st.markdown(f'<div class="card">{st.session_state.last_gastro_relief}</div>', unsafe_allow_html=True)
+        if st.session_state.last_roll:
+            st.markdown(f'<div class="card">{st.session_state.last_roll}</div>', unsafe_allow_html=True)
 
 # ==========================================
-# ZAKŁADKA 6: NASZE WRZUTKI
+# ZAKŁADKA 6: NASZE LORE & 4-YEAR PATCH NOTES
 # ==========================================
 with tab6:
-    if not st.session_state.quest_done:
-        show_locked_box("Najpierw przejdź zakładkę <b>🎮 Quest</b> i wygeneruj swój voucher!")
-    else:
-        st.subheader("🎧 Nasze wrzutki (YT / YT Music)")
-        st.write("Kawałki, które się przewijały przez ostatnie tygodnie – od klasyków z NFS po nocne wrzutki:")
-
-        tracks = {
-            "Avenged Sevenfold – Blinded in Chains (NFS Most Wanted)": "https://www.youtube.com/watch?v=TYgxM_suaUw",
-            "Bullet For My Valentine – Hand Of Blood": "https://www.youtube.com/watch?v=c0SrxSMHDmE",
-            "Mudvayne – Determined": "https://www.youtube.com/watch?v=8c9O2MXnJCY",
-            "Mudvayne – Happy?": "https://www.youtube.com/watch?v=gYED_UYMaXQ",
-            "The F-Ups – Lazy Generation": "https://www.youtube.com/watch?v=7jJjjXajr3E",
-            "Hadouken! – Bombshock": "https://www.youtube.com/watch?v=osY6anzQ7Uk",
-            "Faith No More – Midlife Crisis": "https://www.youtube.com/watch?v=U8b88US-6ts",
-            "Muse – Plug In Baby": "https://www.youtube.com/watch?v=dbB-mICjkQM",
-            "Motionless In White – Cyberhex": "https://www.youtube.com/watch?v=YmjQVRtxS4E",
-            "Static-X – Love Dump": "https://www.youtube.com/watch?v=LJsQEaJUzIQ",
-            "The Warning – Automatic Sun": "https://www.youtube.com/watch?v=QoNxQOvjAAY",
-            "Nomy – Cocaine": "https://www.youtube.com/watch?v=Bjadoqjdz2c",
-            "JP THE WAVY – Neo Gal Wop (tłusty japoński bit XD)": "https://www.youtube.com/watch?v=nEIPedZCEFE",
-            "Mongolian Jingle Bells (easter egg na salę)": "https://www.youtube.com/watch?v=pXcEZlLJF0g",
-            "DJ jebany śmieć (Major Suchodolski remix)": "https://www.youtube.com/watch?v=cfmLOU4O6Vg",
-        }
-
-        selected_track = st.selectbox("▶️ Odpal wybrany kawałek bezpośrednio tutaj:", list(tracks.keys()))
-        st.video(tracks[selected_track])
-
-        st.markdown("""
-        <div class="card">
-        <b>🔥 Twoje wrzutki (NFS &amp; cięższe klimaty):</b><br>
-        • <a href="https://www.youtube.com/watch?v=TYgxM_suaUw" target="_blank">Avenged Sevenfold – Blinded in Chains</a><br>
-        • <a href="https://www.youtube.com/watch?v=c0SrxSMHDmE" target="_blank">Bullet For My Valentine – Hand Of Blood</a><br>
-        • <a href="https://www.youtube.com/watch?v=8c9O2MXnJCY" target="_blank">Mudvayne – Determined</a> &amp; <a href="https://www.youtube.com/watch?v=gYED_UYMaXQ" target="_blank">Happy?</a><br>
-        • <a href="https://www.youtube.com/watch?v=7jJjjXajr3E" target="_blank">The F-Ups – Lazy Generation</a><br>
-        • <a href="https://www.youtube.com/watch?v=osY6anzQ7Uk" target="_blank">Hadouken! – Bombshock</a> &amp; <a href="https://www.youtube.com/watch?v=U8b88US-6ts" target="_blank">Faith No More – Midlife Crisis</a><br><br>
-        <b>🖤 Moje wrzutki &amp; nasze klimaty:</b><br>
-        • <a href="https://www.youtube.com/watch?v=dbB-mICjkQM" target="_blank">Muse – Plug In Baby</a><br>
-        • <a href="https://www.youtube.com/watch?v=YmjQVRtxS4E" target="_blank">Motionless In White – Cyberhex</a><br>
-        • <a href="https://www.youtube.com/watch?v=LJsQEaJUzIQ" target="_blank">Static-X – Love Dump</a><br>
-        • <a href="https://www.youtube.com/watch?v=QoNxQOvjAAY" target="_blank">The Warning – Automatic Sun</a><br>
-        • <a href="https://www.youtube.com/watch?v=Bjadoqjdz2c" target="_blank">Nomy – Cocaine</a><br><br>
-        <b>🤡 Bonus (dla koneserów):</b><br>
-        • <a href="https://www.youtube.com/watch?v=nEIPedZCEFE" target="_blank">JP THE WAVY – Neo Gal Wop</a><br>
-        • <a href="https://www.youtube.com/watch?v=pXcEZlLJF0g" target="_blank">Mongolian Jingle Bells</a><br>
-        • <a href="https://www.youtube.com/watch?v=cfmLOU4O6Vg" target="_blank">DJ jebany śmieć (Major Suchodolski remix)</a>
-        </div>
-        """, unsafe_allow_html=True)
-
-# ==========================================
-# ZAKŁADKA 7: NASZE LORE & 4-YEAR PATCH NOTES
-# ==========================================
-with tab7:
     if not st.session_state.chase_won:
         show_locked_box("Ta zakładka odblokuje się dopiero wtedy, kiedy <b>wygrasz pościg z SAPD (4:0)</b> w zakładce Pościg!")
     else:
         st.subheader("🎂 4 Lata Znajomości & Wielki Comeback")
         c1, c2, c3 = st.columns(3)
         with c1:
-            st.markdown('<div class="stat-box"><h2>4 Lata</h2><p>Od Racing Clubu na PRPG</p></div>', unsafe_allow_html=True)
+            st.markdown('<div class="stat-box"><h2>4 Lata</h2><p>Odkąd się znamy (PRPG)</p></div>', unsafe_allow_html=True)
         with c2:
             st.markdown(f'<div class="stat-box"><h2>{days_since} dni</h2><p>Od „comeback as hell” (14.11)</p></div>', unsafe_allow_html=True)
         with c3:
@@ -1022,76 +955,76 @@ with tab7:
         st.markdown("""
         <div class="patch-item">
             <b>v1.0 — 4 lata temu (Racing Club na PRPG):</b><br>
-            Ty na linii startu, a ja tam stałam specjalnie dla Ciebie. Typ z SAPD przez 4 lata myślał, że jesteś chłopem, a w serwerowych bindach narodziło się legendarne „a za ślimaka w dupe?” XD
+            Ty na linii startu, a ja stałam tam specjalnie dla Ciebie. SAPD przez 4 lata myślało, że jesteś chłopem, a z tamtych czasów zostało nawet legendarne „a za ślimaka w dupe?” XD
         </div>
         <div class="patch-item">
             <b>v2.0 — 2 lata przerwy (AFK Mode):</b><br>
-            Życie się powywracało u obu po swojemu, zero kontaktu przez dwa lata, ale stary ponton (pątą) dalej stał pod moim domem.
+            Życie się powywracało u obu po swojemu i nie miałyśmy kontaktu przez dwa lata, ale stare wspomnienia i tak zostały z tyłu głowy.
         </div>
         <div class="patch-item">
             <b>v3.0 — 14.11 (Patch: „Comeback as hell”):</b><br>
-            Jedno „comeback as hell” i znowu gadanie do 2–3 w nocy. Roztopiony lodowiec, laweta na słupie, Arizona's Authenticator zakodowany w 3h, fioletowe lilie i rozwalanie obleśnych typów na serwerze.
+            Jedno Twoje „comeback as hell” i znowu zarwane noce do 2–3 nad ranem. „There's no pątą” – „ja mam go nadal”, laweta na słupie, Arizona's Authenticator zakodowany w 3h i moje roztopione lody.
         </div>
         <div class="patch-item">
             <b>v4.0 — Teraz (4. rocznica + Domek w LV):</b><br>
-            4:0 z SAPD, wspólne licytowanie domku za 800k, kosiarki, kopka i spokojna głowa bez presji. I oby tak dalej!
+            Ponad 1kk na domek w LV (oczywiście z Twojej kieszeni, bo ja jestem biedna XD), 4:0 z SAPD, a teraz czekam u siebie aż wrócisz z pracy do siebie. I bez żadnej presji!
         </div>
         """, unsafe_allow_html=True)
 
-        st.subheader("📊 Statystyki w skrócie")
+        st.subheader("📊 Nasze statystyki w skrócie")
         col1, col2 = st.columns(2)
         with col1:
             st.markdown('<div class="stat-box"><h3>3h Kodu</h3><p>Własne 2FA „Arizona\'s Authenticator”</p></div>', unsafe_allow_html=True)
             st.write("")
             st.markdown(f'<div class="stat-box"><h3>{st.session_state.sapd_wins} : 0</h3><p>Twój wynik ucieczek przed SAPD</p></div>', unsafe_allow_html=True)
         with col2:
-            st.markdown('<div class="stat-box"><h3>800k</h3><p>Offka na nasz domek w LV</p></div>', unsafe_allow_html=True)
+            st.markdown('<div class="stat-box"><h3>&gt; 1kk</h3><p>Z Twojej kieszeni na domek w LV XD</p></div>', unsafe_allow_html=True)
             st.write("")
-            st.markdown('<div class="stat-box"><h3>+2 IQ</h3><p>Przewagi razem nad panem doktorem psychologii</p></div>', unsafe_allow_html=True)
+            st.markdown('<div class="stat-box"><h3>24/7</h3><p>Czekam u siebie aż wrócisz z pracy</p></div>', unsafe_allow_html=True)
 
         st.write("")
-        if st.button("🗣️ Wylosuj nasz moment / inside joke"):
+        if st.button("🗣️ Wylosuj nasz moment / legendarny tekst"):
             quotes = [
-                "„(173) Arizona: zamoczyć stopy w kawie jak zawsze???” | „<< [100] Bebek: myszko nie pisz tak be”",
-                "„>> [128] Owenosik: klei to Ci sie morda od spermy cwelu” (obrona honoru na /pm XD)",
-                "„OLMA otblkuj... psycha nie psychuje” – KiszonyOgur (blik na 10k w ratach)",
-                "„There's no pątą” – „Ja mam go nadal...”",
-                "Ty: „Btw czemu lawetą stałaś rozjebana na słupie?” | Ja: „Bo Ci kurwa odpisuję XD”",
-                "„Prawie = widziałam cie = uważam.” (i .kwiatu: „aha to sori”)",
-                "„Jeden typ z SAPD przez 4 lata myślał, że chłopem jestem XD”",
-                "„Przed odłożeniem węża wyłoncz ponpe!”",
-                "„Idź spać głupku, bo się zajebiesz” – powiedziały obie o 2:40 w nocy.",
-                "„Na dwór!” – „Na pole kurwa! No to jestem wieśniak, ezez.”",
-                "„Po 30-stce lecimy Golfem na księżyc albo na śmigłowiec – Ty pilotujesz, ja macham drzwiami.”",
-                "„Jak na 165 cm i brak jajodzwonów to i tak idealnie wklejasz się w moje standardy XD”",
-                "„Aa... sanepik? JAKI SANEPIK?!”",
-                "„Nienawidzę 'haha', wolę Twoje 'xD'.”",
-                "„Pobrałam od Ciebie program, który wykrywało jako niebezpieczny – lepszy haker od Tigera Bonzo.”",
-                "„Wyglądu na to że u nas to rodzinne :333” – Oksanka po rozlaniu drugiej kawy.",
-                "„Marysiu... ja ci nie mówię jak masz żurek doprawiać, bo ci ufam.”",
-                "„Glany na śnieg <333” i taktyczny breakdance na zamarzniętym schodku przed klatką.",
+                "<b>Arizona:</b> „comeback as hell” | <b>Aleksja:</b> „o moj boze, mommy ❤️”",
+                "<b>Arizona:</b> „there's no pątą” | <b>Aleksja:</b> „ja mam go nadal......”",
+                "<b>Arizona:</b> „btw czemu lawetą stałaś rozjebana na słupie?” | <b>Aleksja:</b> „bo Ci kurwa odpisuję XD”",
+                "<b>Arizona:</b> „czy pani zamoczyć stopy w kawie jak zawsze?” | <b>Aleksja:</b> „wykąp się w kawie”",
+                "<b>Arizona:</b> „prawie = widziałam cie = uważam”",
+                "<b>Aleksja:</b> „aha bo ja nie zainstalowalam gta pzdr” | <b>Arizona:</b> „ZWJENKSZ SWOJOM INTELEGENCJE”",
+                "<b>Aleksja:</b> „a ja juz zdazylam sie zakochac w Twoich oczach” | <b>Arizona:</b> „dobra wracam to, masz szczęście”",
+                "<b>Arizona:</b> „pobrałam od ciebie program który mi wykrywało jako niebezpieczny okej XDD” | <b>Aleksja:</b> „3h jebałam w kodzie żebyś miała secured!”",
+                "<b>Aleksja:</b> „na dwór!” | <b>Arizona:</b> „na pole kurwa! no to jestem wieśniak, ezez”",
+                "<b>Arizona:</b> „po 30-stce lecimy Golfem na księżyc albo na śmigłowiec” | <b>Aleksja:</b> „to może do Twojej 30 zdam prawko, będę drzwiami machać”",
+                "<b>Arizona:</b> „mam 165cm i 7k na miesiąc może być???” | <b>Aleksja:</b> „to jest górna granica wszystkiego czego bym chciała”",
+                "<b>Arizona:</b> „nienawidzę 'haha', wolę Twoje 'xD'”",
+                "<b>Aleksja:</b> „skradłaś mi cały dzień i ja nie ogarnęłam która jest pora”",
+                "<b>Arizona:</b> „AHH SMELTINGGG hiec putniczy” (podczas przetapiania żelaza na kopce)",
+                "<b>Arizona:</b> „idź spać głupku, bo się zajebiesz” – powiedziały obie o 2:40 w nocy.",
+                "<b>Aleksja:</b> „mam na to osobny folder z Twoimi zdjęciami :3”",
+                "<b>Arizona:</b> „najchętniej to w łóżku obok, wygodne bardzo spodobałoby ci sie”",
+                "<b>Aleksja:</b> „Twoja cicha supernowa &amp; Twoja andromeda”",
             ]
             st.session_state.last_quote = random.choice(quotes)
 
         if st.session_state.last_quote:
-            st.info(st.session_state.last_quote)
+            st.markdown(f'<div class="card">{st.session_state.last_quote}</div>', unsafe_allow_html=True)
 
 # ==========================================
-# ZAKŁADKA 8: UKRYTA WIADOMOŚĆ NA KŁÓDKĘ
+# ZAKŁADKA 7: UKRYTA WIADOMOŚĆ NA KŁÓDKĘ
 # ==========================================
-with tab8:
+with tab7:
     if not all_done:
         show_locked_box(
             f"Ukończone zadania: <b>{done_count} / 4</b>.<br>"
             "Zaliczenie <b>Questa</b>, wygranie <b>Pościgu 4:0</b>, wykopanie <b>2000 kg na Kopalni</b> "
-            "oraz trafienie <b>5/5 w Quizie</b> odblokuje finałową kłódkę!"
+            "oraz trafienie <b>5/5 w Quizie „Ty czy Ja?”</b> odblokuje finałową kłódkę!"
         )
     else:
         st.subheader("🔒 Bez presji")
-        st.write("Nie będzie żadnej ściany tekstu, żeby Cię głowa nie rozbolała :3 Otwórz jak będziesz mieć nastrój.")
+        st.write("Nie będzie żadnej ściany tekstu, żeby Cię głowa nie rozbolała :3 Otwórz, jak wrócisz z pracy i będziesz mieć nastrój.")
 
         secret_key = st.text_input(
-            "🔑 Podaj hasło (podpowiedź: jakie kwiaty w końcu przypięłyśmy na DC jako ulubione?):",
+            "🔑 Podaj hasło (podpowiedź: jakie kwiaty przypięłam na DC jako Twoje ulubione?):",
             type="password",
             placeholder="wpisz tutaj..."
         )
@@ -1117,10 +1050,10 @@ with tab8:
                 <div class="card">
                 Hej Arizona,<br><br>
                 W zasadzie to nie umiem w krótkie formy, ale dla Ciebie się postaram XD<br>
-                Dzisiaj mijają 4 lata, odkąd się znamy – i mimo że przez 2 z nich nie miałyśmy kontaktu, to ten powrót jest jedną z najlepszych rzeczy, jakie się ostatnio wydarzyły.<br><br>
+                Dzisiaj mijają 4 lata, odkąd się znamy – i mimo że przez połowę tego czasu nie miałyśmy kontaktu, to ten powrót jest jedną z najlepszych rzeczy, jakie mi się ostatnio przytrafiły.<br><br>
                 Wiesz, że zazwyczaj trzymam ludzi na dystans i mam wyjebane, ale przy Tobie po prostu mam spokój w głowie i mogę być sobą.
                 Dzięki za wszystkie rozmowy do rana, wspólne lawety, pościgi, zaufanie i za to, że nie uciekasz, jak czasem za bardzo overthinkuję.<br><br>
-                Step by step, bez żadnej presji – mega się cieszę, że jesteś. 💜<br><br>
+                Czekam tu na Ciebie, aż wrócisz z pracy – step by step, bez żadnej presji. Fajnie, że jesteś. 💜<br><br>
                 <b>— Aleksja</b>
                 </div>
                 """, unsafe_allow_html=True)
