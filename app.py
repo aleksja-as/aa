@@ -344,7 +344,6 @@ with st.sidebar:
             <div style="font-size:0.72rem; color:#a99bc7; margin-bottom:4px;">NASZE LORE:</div>
             <span class="pill">🚗 Golf</span>
             <span class="pill">🚙 Sultan</span>
-            <span class="pill">🏠 Domek LV (&gt;1kk)</span>
             <span class="pill">🌾 „Na pole!”</span>
             <span class="pill">💐 Fioletowe lilie</span>
         </div>
@@ -453,7 +452,7 @@ with tab1:
                 "🏎️ Lekcja driftu moim nowym autem na strefie do driftu / na torze (Ty mnie uczysz latać bokiem, a ja staram się nie skasować żadnej barierki)",
                 "🚓 Wspólny pościg z SAPD o 4:0 (Ty za kółkiem jak szef, ja na prawym jako DJ z NFS i nie dotykam kierownicy)",
                 "🚚 Konwój lawetami na górze LV (Ty prowadzisz bezbłędnie z przodu, a ja z tyłu obiecuję nie stanąć rozjebana na słupie odpisując Ci na DC)",
-                "⛏️ Nocka na kopalni + prywatna obstawa (Ty kopiesz swoje tony żelaza na nasz domek za ponad 1kk, a ja stoję przed wejściem i pilnuję)",
+                "⛏️ Nocka na kopalni + prywatna obstawa (Ty kopiesz swoje tony żelaza, a ja stoję przed wejściem i pilnuję)",
                 "📸 Sesja zdjęciowa Twojego auta (ustawiamy furę w LV i robimy klimatyczne zdjęcia)"
             ]
         )
@@ -514,7 +513,7 @@ CHASE_EVENTS = [
     },
     {
         "title": "💸 Mandat? Nie dzisiaj!",
-        "desc": "Potrzebujemy ponad 1kk na nasz domek w LV (oczywiście z Twojej kieszeni, bo ja jestem biedna XD). Nie dajemy im ani grosza!",
+        "desc": "Mustwiny z SAPD tylko czekają, żeby wlepić gigantyczny mandat. Nie dajemy im ani grosza!",
         "tag": "auto"
     },
     {
@@ -720,7 +719,6 @@ MINE_CHATS = [
     "Aleksja: Jak dobijesz do 2 ton, to daj znać – lecimy do pieca hutniczego („AHH SMELTINGGG hiec putniczy”)!",
     "Aleksja: Uwaga na ziemniaka, bo jak Ci wywali crasha przy 1900 kg po 8h sesji, to się załamiemy XD",
     "Aleksja: Pamiętaj, żeby odpocząć chwilę jak energia spadnie – chcę, żebyś była wyspana i silna.",
-    "Aleksja: Zbieramy ponad 1kk na nasz domek w LV (oczywiście z Twojej kieszeni, bo ja jestem biedna XD).",
 ]
 
 with tab3:
@@ -740,7 +738,7 @@ with tab3:
                 <span style="color:#e0aaff; font-weight:700;">{st.session_state.mine_kg} / 2000 kg</span>
             </div>
             <div style="font-size:0.85rem;">
-                <div style="display:flex; justify-content:space-between;"><span>🪨 Wykopane żelazo (na domek w LV za ponad 1kk)</span><span><b>{kg_pct}%</b></span></div>
+                <div style="display:flex; justify-content:space-between;"><span>🪨 Wykopane żelazo</span><span><b>{kg_pct}%</b></span></div>
                 <div class="bar-wrap"><div class="bar-fill-purple" style="width:{kg_pct}%;"></div></div>
                 <div style="display:flex; justify-content:space-between;"><span>⚡ Energia po robocie</span><span><b>{st.session_state.mine_energy}%</b></span></div>
                 <div class="bar-wrap"><div class="{e_color}" style="width:{st.session_state.mine_energy}%;"></div></div>
@@ -758,7 +756,7 @@ with tab3:
                 reset_mine_state()
                 st.rerun()
         elif st.session_state.mine_round_won:
-            st.success("🔥 AHH SMELTINGGG! 2000 kg w piecu hutniczym! Nocka na kopalni zaliczona – budżet na domek rośnie!")
+            st.success("🔥 AHH SMELTINGGG! 2000 kg w piecu hutniczym! Nocka na kopalni zaliczona w 100%!")
             if st.button("🔁 Pokop jeszcze raz dla relaksu"):
                 reset_mine_state()
                 st.rerun()
@@ -906,7 +904,7 @@ with tab5:
         elif energia <= 70:
             mood_msg = "⚡ <b>Tryb chill (30–70%):</b> Idealnie na spokojną gierkę, kopkę albo nocne gadanie."
             pool = [
-                "⛏️ <b>Szybka kopka / przetapianie żelaza</b> – Ty kopiesz swoje tony na domek w LV za ponad 1kk, a ja stoję przed wejściem i pilnuję.",
+                "⛏️ <b>Szybka kopka / przetapianie żelaza</b> – Ty kopiesz swoje tony, a ja stoję przed wejściem i pilnuję.",
                 "🚤 <b>Rejs moim pątą pod przecho łódek</b> – sprzedaż rybek i chill na wodzie (bo nadal go mam!).",
                 "🧠 <b>Infinite IQ Talk</b> – nasze „meow” → „meow back” i gadanie o wszystkim, przy którym czas leci 10x szybciej."
             ]
@@ -966,8 +964,8 @@ with tab6:
             Jedno Twoje „comeback as hell” i znowu zarwane noce do 2–3 nad ranem. „There's no pątą” – „ja mam go nadal”, laweta na słupie, Arizona's Authenticator zakodowany w 3h i moje roztopione lody.
         </div>
         <div class="patch-item">
-            <b>v4.0 — Teraz (4. rocznica + Domek w LV):</b><br>
-            Ponad 1kk na domek w LV (oczywiście z Twojej kieszeni, bo ja jestem biedna XD), 4:0 z SAPD i spokojna głowa bez żadnej presji.
+            <b>v4.0 — Teraz (4. rocznica):</b><br>
+            4:0 z SAPD, kolejne zarwane noce i spokojna głowa bez żadnej presji.
         </div>
         """, unsafe_allow_html=True)
 
@@ -978,7 +976,7 @@ with tab6:
             st.write("")
             st.markdown(f'<div class="stat-box"><h3>{st.session_state.sapd_wins} : 0</h3><p>Twój wynik ucieczek przed SAPD</p></div>', unsafe_allow_html=True)
         with col2:
-            st.markdown('<div class="stat-box"><h3>&gt; 1kk</h3><p>Z Twojej kieszeni na domek w LV XD</p></div>', unsafe_allow_html=True)
+            st.markdown('<div class="stat-box"><h3>2–4 tony</h3><p>Żelaza wykopane w szybie LV</p></div>', unsafe_allow_html=True)
             st.write("")
             st.markdown('<div class="stat-box"><h3>2 Lata</h3><p>Przerwy i najlepszy powrót</p></div>', unsafe_allow_html=True)
 
