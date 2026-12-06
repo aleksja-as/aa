@@ -7,7 +7,7 @@ import streamlit as st
 
 st.set_page_config(page_title="4 Lata Znajomości • Patch", page_icon="🚗", layout="centered")
 
-APP_VERSION = "v10_just_us"
+APP_VERSION = "v11_just_us"
 
 # ==========================================
 # STYLE: CIEMNY MOTYW + FIOLET + CUSTOM HUD
@@ -200,7 +200,7 @@ def reset_mine_state():
     st.session_state.mine_kg = 0
     st.session_state.mine_energy = 100
     st.session_state.mine_mta = 100
-    st.session_state.mine_msg = "Aleksja: Stoję przed wejściem na kopalnię LV i pilnuję, żeby nikt Cię nie zaczepiał :3"
+    st.session_state.mine_msg = "Aleksja: Stoję przed wejściem na kopalnię LV i pilnuję, żeby nikt Cię nie zaczepiał."
     st.session_state.mine_crashed = False
     st.session_state.mine_round_won = False
 
@@ -245,7 +245,7 @@ if not st.session_state.authenticated:
     st.markdown("""
     <div class="card">
     <h4>Wstęp tylko dla Pani Menadżer</h4>
-    Żadne dane nie wyciekają na forum ani na /g, obiecuję (Arizona's Authenticator od Aleksji czuwa :3)<br>
+    Żadne dane nie wyciekają na forum ani na /g, obiecuję (Arizona's Authenticator od Aleksji czuwa)<br>
     <i>Podpowiedź: co przypomniałaś mi na samym starcie po powrocie („there's no ...”), a ja mam to nadal?</i>
     </div>
     """, unsafe_allow_html=True)
@@ -399,7 +399,7 @@ with tab1:
         <h4>🎂 Dzisiaj mijają 4 lata, odkąd się znamy!</h4>
         Od Racing Clubu na PRPG, przez 2 lata przerwy bez kontaktu, aż po „comeback as hell” i znowu gadanie do rana.<br><br>
         Kiedy jesteś w pracy, ja siedzę u siebie i czekam aż wrócisz do siebie – a w międzyczasie przygotowałam dla Ciebie ten mały prezent.
-        Zero ścian tekstu, żeby głowa nie rozbolała :3
+        Zero ścian tekstu, żeby głowa nie rozbolała.
         </div>
         """, unsafe_allow_html=True)
         if st.button("🚀 Odpal rocznicowy quest"):
@@ -415,17 +415,17 @@ with tab1:
         if st.button("🚓 Robi pościg z SAPD (które przez 4 lata myślało, że jest chłopem) i wbija 3:0"):
             st.session_state.step = 2
             st.rerun()
-        if st.button("☕ Rzuca na czacie „czy pani zamoczyć stopy w kawie jak zawsze?” i idzie po kolejną kofeinę"):
+        if st.button("☕ Rzuca na czacie „czy pani zamoczyć stopy w kawie jak zawsze?” (bo wie, że ja nie żyję bez kofeiny)"):
             st.session_state.step = 2
             st.rerun()
 
     elif st.session_state.step == 2:
         st.subheader("Etap 2/4: Nasz Comeback")
-        st.write("Wracasz po 2 latach z tekstem „there's no pątą”, a chwilę później stoję godzinę lawetą rozjebana na słupie. Co się wtedy dzieje?")
-        if st.button("🚤 Aleksja: „Ja mam go nadal......”, a laweta stoi na słupie, bo Ci kurwa odpisuję na DC XD"):
+        st.write("Wracasz po 2 latach z tekstem „there's no pątą”, a chwilę później stoję godzinę lawetą rozjebana na słupie. Co się dzieje?")
+        if st.button("🚤 Aleksja: Najpierw piszę „Ja mam go nadal......”, a potem stoję godzinę na słupie, bo Ci odpisuję na DC XD"):
             st.session_state.step = 3
             st.rerun()
-        if st.button("💤 Aleksja: W tym czasie czekam u siebie aż wrócisz z pracy, żebyśmy mogły nadrobić cały dzień"):
+        if st.button("💬 Arizona: Pytasz mnie „btw czemu lawetą stałaś rozjebana na słupie?”, a ja: „bo Ci kurwa odpisuję XD”"):
             st.session_state.step = 3
             st.rerun()
 
@@ -454,7 +454,7 @@ with tab1:
                 "🚓 Wspólny pościg z SAPD o 4:0 (Ty za kółkiem jak szef, ja na prawym jako DJ z NFS i nie dotykam kierownicy)",
                 "🚚 Konwój lawetami na górze LV (Ty prowadzisz bezbłędnie z przodu, a ja z tyłu obiecuję nie stanąć rozjebana na słupie odpisując Ci na DC)",
                 "⛏️ Nocka na kopalni + prywatna obstawa (Ty kopiesz swoje tony żelaza na nasz domek za ponad 1kk, a ja stoję przed wejściem i pilnuję)",
-                "📸 Sesja zdjęciowa Twojego auta + dedykowana grafika / awatar zrobiony przeze mnie specjalnie dla Ciebie"
+                "📸 Sesja zdjęciowa Twojego auta (ustawiamy furę w LV i robimy klimatyczne zdjęcia)"
             ]
         )
 
@@ -715,7 +715,7 @@ with tab2:
 # ZAKŁADKA 3: MINI-GRA NOCKA NA KOPALNI (0 -> 2000 KG)
 # ==========================================
 MINE_CHATS = [
-    "Aleksja: Stoję przed wejściem na kopkę i pilnuję, nikt Cię tu nie zaczepi. Kop spokojnie :3",
+    "Aleksja: Stoję przed wejściem na kopkę i pilnuję, nikt Cię tu nie zaczepi. Kop spokojnie.",
     "Aleksja: Halo, żyjesz tam w tym szybie? Bo znowu zamuliłam na lawecie pod słupem odpisując Ci na DC XD",
     "Aleksja: Jak dobijesz do 2 ton, to daj znać – lecimy do pieca hutniczego („AHH SMELTINGGG hiec putniczy”)!",
     "Aleksja: Uwaga na ziemniaka, bo jak Ci wywali crasha przy 1900 kg po 8h sesji, to się załamiemy XD",
@@ -767,7 +767,7 @@ with tab3:
             with mc1:
                 if st.button("⛏️ Kop spokojnie (+300 kg)"):
                     if st.session_state.mine_energy < 15:
-                        st.session_state.mine_msg = "Aleksja: Za mało energii! Wypij kawę albo weź chwilę przerwy na DC."
+                        st.session_state.mine_msg = "Aleksja: Za mało energii! Zrób chwilę przerwy i napij się czegoś."
                     else:
                         gain = random.randint(250, 350)
                         st.session_state.mine_kg = min(2000, st.session_state.mine_kg + gain)
@@ -784,7 +784,7 @@ with tab3:
             with mc2:
                 if st.button("🔥 Pełna żyła (+550 kg)"):
                     if st.session_state.mine_energy < 25:
-                        st.session_state.mine_msg = "Aleksja: Nie masz siły walić kilofem na pełnej – łyknij kawy!"
+                        st.session_state.mine_msg = "Aleksja: Nie masz siły walić kilofem na pełnej – odpocznij moment!"
                     else:
                         gain = random.randint(480, 620)
                         st.session_state.mine_kg = min(2000, st.session_state.mine_kg + gain)
@@ -802,7 +802,7 @@ with tab3:
                 if st.button("☕ Przerwa + restart FPS"):
                     st.session_state.mine_energy = min(100, st.session_state.mine_energy + 35)
                     st.session_state.mine_mta = min(100, st.session_state.mine_mta + 40)
-                    st.session_state.mine_msg = "Aleksja: Kawa zaliczona, FPS-y wróciły do normy. Możesz kopać dalej :3"
+                    st.session_state.mine_msg = "Aleksja: Zrobiłam sobie kolejną kawę, Ty złapałaś oddech i FPS-y wróciły do normy. Możesz kopać dalej."
                     st.rerun()
 
 # ==========================================
@@ -888,8 +888,8 @@ with tab5:
     else:
         st.markdown("""
         <div class="hud-box">
-            <b>🏠 Tryb oczekiwania aktywny</b><br>
-            Wiem, że jesteś teraz w pracy i wrócisz za kilka godzin. Ja siedzę u siebie i czekam na Ciebie – jak już wrócisz do siebie, daj znać, ile masz dziś baterii!
+            <b>🏠 Po pracy</b><br>
+            Wiem, że jesteś teraz w pracy i wrócisz za kilka godzin. Jak już będziesz u siebie, daj znać, ile masz dziś baterii!
         </div>
         """, unsafe_allow_html=True)
 
@@ -922,8 +922,8 @@ with tab5:
 
         st.subheader("🎰 Losuj konkretny plan dla nas dwóch")
         all_activities = pool + [
-            "📸 <b>Sesja zdjęciowa Twojego auta</b> – ustawiamy furkę w LV i robię Ci z tego ładne ujęcia albo nowy awatar.",
-            "🎧 <b>Nocna posiadówka na DC</b> – Ty w domu po robocie, ja u siebie, i po prostu piszemy bez patrzenia na zegarek."
+            "📸 <b>Sesja zdjęciowa Twojego auta</b> – ustawiamy furę w LV i robimy klimatyczne zdjęcia.",
+            "🎧 <b>Nocna posiadówka na DC</b> – Ty w domu po robocie, ja u siebie, piję swoją kawę i po prostu piszemy bez patrzenia na zegarek."
         ]
 
         if st.button("🎲 Losuj aktywność pod obecny humor"):
@@ -967,7 +967,7 @@ with tab6:
         </div>
         <div class="patch-item">
             <b>v4.0 — Teraz (4. rocznica + Domek w LV):</b><br>
-            Ponad 1kk na domek w LV (oczywiście z Twojej kieszeni, bo ja jestem biedna XD), 4:0 z SAPD, a teraz czekam u siebie aż wrócisz z pracy do siebie. I bez żadnej presji!
+            Ponad 1kk na domek w LV (oczywiście z Twojej kieszeni, bo ja jestem biedna XD), 4:0 z SAPD i spokojna głowa bez żadnej presji.
         </div>
         """, unsafe_allow_html=True)
 
@@ -980,7 +980,7 @@ with tab6:
         with col2:
             st.markdown('<div class="stat-box"><h3>&gt; 1kk</h3><p>Z Twojej kieszeni na domek w LV XD</p></div>', unsafe_allow_html=True)
             st.write("")
-            st.markdown('<div class="stat-box"><h3>24/7</h3><p>Czekam u siebie aż wrócisz z pracy</p></div>', unsafe_allow_html=True)
+            st.markdown('<div class="stat-box"><h3>2 Lata</h3><p>Przerwy i najlepszy powrót</p></div>', unsafe_allow_html=True)
 
         st.write("")
         if st.button("🗣️ Wylosuj nasz moment / legendarny tekst"):
@@ -1000,7 +1000,7 @@ with tab6:
                 "<b>Aleksja:</b> „skradłaś mi cały dzień i ja nie ogarnęłam która jest pora”",
                 "<b>Arizona:</b> „AHH SMELTINGGG hiec putniczy” (podczas przetapiania żelaza na kopce)",
                 "<b>Arizona:</b> „idź spać głupku, bo się zajebiesz” – powiedziały obie o 2:40 w nocy.",
-                "<b>Aleksja:</b> „mam na to osobny folder z Twoimi zdjęciami :3”",
+                "<b>Aleksja:</b> „mam na to osobny folder z Twoimi zdjęciami”",
                 "<b>Arizona:</b> „najchętniej to w łóżku obok, wygodne bardzo spodobałoby ci sie”",
                 "<b>Aleksja:</b> „Twoja cicha supernowa &amp; Twoja andromeda”",
             ]
@@ -1021,7 +1021,7 @@ with tab7:
         )
     else:
         st.subheader("🔒 Bez presji")
-        st.write("Nie będzie żadnej ściany tekstu, żeby Cię głowa nie rozbolała :3 Otwórz, jak wrócisz z pracy i będziesz mieć nastrój.")
+        st.write("Nie będzie żadnej ściany tekstu, żeby Cię głowa nie rozbolała. Otwórz, jak będziesz mieć nastrój.")
 
         secret_key = st.text_input(
             "🔑 Podaj hasło (podpowiedź: jakie kwiaty przypięłam na DC jako Twoje ulubione?):",
@@ -1048,12 +1048,12 @@ with tab7:
                 st.success("🔓 Odblokowano!")
                 st.markdown("""
                 <div class="card">
-                Hej Arizona,<br><br>
-                W zasadzie to nie umiem w krótkie formy, ale dla Ciebie się postaram XD<br>
-                Dzisiaj mijają 4 lata, odkąd się znamy – i mimo że przez połowę tego czasu nie miałyśmy kontaktu, to ten powrót jest jedną z najlepszych rzeczy, jakie mi się ostatnio przytrafiły.<br><br>
-                Wiesz, że zazwyczaj trzymam ludzi na dystans i mam wyjebane, ale przy Tobie po prostu mam spokój w głowie i mogę być sobą.
-                Dzięki za wszystkie rozmowy do rana, wspólne lawety, pościgi, zaufanie i za to, że nie uciekasz, jak czasem za bardzo overthinkuję.<br><br>
-                Czekam tu na Ciebie, aż wrócisz z pracy – step by step, bez żadnej presji. Fajnie, że jesteś. 💜<br><br>
+                Hej hun,<br><br>
+                W zasadzie to nie umiem w krótkie formy, ale dla Ciebie się postaram..<br>
+                Dzisiaj mijają 4 lata, odkąd się znamy  i mimo że przez połowę tego czasu nie miałyśmy kontaktu, to ten powrót jest jedną z najlepszych rzeczy, jakie mi się ostatnio przytrafiły.. W sumie nie ostatnio, ale w tym roku.<br><br>
+                Wiesz, że zazwyczaj trzymam ludzi na dystans i mam wyjebane, ale przy Tobie po prostu mam spokój w głowie i mogę być sobą, nie wiem jakim cudem to się dzieje tak szczerze.
+                Dziękuję za wszystkie rozmowy do rana, wspólne lawety, pościgi, zaufanie i za to, że nie uciekasz, jak czasem za bardzo overthinkuję.<br><br>
+                Step by step, bez żadnej presji – ja po prostu bardzo się cieszę, że jesteś. 💜<br><br>
                 <b>— Aleksja</b>
                 </div>
                 """, unsafe_allow_html=True)
